@@ -2712,10 +2712,12 @@ async function handleClusterCsvUpload(file) {
   for (const q of state.questions) {
     const prevSub = !q.topicUid && q.subKey ? prevSubs.get(q.subKey) : null;
     if (prevSub && q.coveredTopics?.length) {
-      const moved = coveredTopicsIn(prevSub, q.coveredTopics)
-        .map(t => findMatchingTopic(cleanTopics, t, { allowIdAcrossRename: true, targetMissingMajor, targetMissingSub }))
-        .filter(Boolean);
-      if (moved.length) q.coveredTopics = moved.map(t => topicLabel(newSubs.get(subKeyOf(t)), t));
+      q.coveredTopics = q.coveredTopics.flatMap(label => {
+        const moved = topicsForLabel(prevSub, label)
+          .map(t => findMatchingTopic(cleanTopics, t, { allowIdAcrossRename: true, targetMissingMajor, targetMissingSub }))
+          .filter(Boolean);
+        return moved.length ? moved.map(t => topicLabel(newSubs.get(subKeyOf(t)), t)) : [label];
+      });
     }
     const oldTopic = (q.topicUid ? prevTopicsByUid.get(q.topicUid) : null) || (q.lastKnownTopic?.topic ? q.lastKnownTopic : null);
     if (oldTopic) {
@@ -3021,17 +3023,48 @@ function subRef(sub) {
   return { majorCluster: sub.majorCluster, subcluster: sub.subcluster };
 }
 
-// Name of a topic inside its subcluster; details are added only when two topics share a name
-function topicLabel(sub, topic) {
-  if (sub.topics.filter(t => titleKey(t.topic) === titleKey(topic.topic)).length < 2) return topic.topic;
-  const extra = [topic.program, topic.grade, topic.nodeId && 'Node ' + topic.nodeId, topic.lessonId && 'Lesson ' + topic.lessonId].filter(Boolean).join(', ');
-  return extra ? `${topic.topic} (${extra})` : topic.topic;
+// Permanent reference of a topic: Node ID, or Lesson ID when there is no Node ID
+function topicRefTag(t) {
+  const tag = t.nodeId ? 'Node ' + t.nodeId : (t.lessonId ? 'Lesson ' + t.lessonId : '');
+  return tag.replace(/\s*\|\s*/g, ', ');
+}
+
+// e.g. "1.4.2 Revision (Node 7170)"
+function topicLabel(sub, t) {
+  const tag = topicRefTag(t);
+  return `${t._topicNumber ? t._topicNumber + ' ' : ''}${t.topic}${tag ? ` (${tag})` : ''}`;
+}
+
+// Name and Node / Lesson ID identify the topic; the tree number can shift, so it only breaks a tie
+function topicsForLabel(sub, label) {
+  const same = (x, y) => titleKey(x) === titleKey(y);
+  const [, number = '', name, tag = ''] = /^(?:(\d+\.\d+\.\d+) )?(.*?)(?: \(((?:Node|Lesson) [^()]*)\))?$/.exec(textValue(label).trim()) || [];
+  const found = sub.topics.filter(t => same(t.topic, name) && (!tag || same(topicRefTag(t), tag)));
+  if (found.length) {
+    const exact = found.filter(t => t._topicNumber === number);
+    return found.length > 1 && exact.length ? exact : found;
+  }
+  // Selections saved in the earlier format: "Name (IFS, Grade 2, Node 7170)" or a name starting with numbers
+  const oldLabel = t => {
+    const extra = [t.program, t.grade, t.nodeId && 'Node ' + t.nodeId, t.lessonId && 'Lesson ' + t.lessonId].filter(Boolean).join(', ');
+    return `${t.topic} (${extra})`;
+  };
+  return sub.topics.filter(t => same(t.topic, label) || same(oldLabel(t), label));
 }
 
 function coveredTopicsIn(sub, labels) {
   if (!sub) return [];
-  const keys = new Set((labels || []).map(titleKey));
-  return sub.topics.filter(t => keys.has(titleKey(topicLabel(sub, t))) || keys.has(titleKey(t.topic)));
+  const chosen = new Set((labels || []).flatMap(label => topicsForLabel(sub, label)));
+  return sub.topics.filter(t => chosen.has(t));
+}
+
+// Stored selections with current tree numbers; one that no longer matches a topic is kept as it is
+function coveredLabels(sub, q) {
+  const labels = (q.coveredTopics || []).flatMap(label => {
+    const found = sub ? topicsForLabel(sub, label) : [];
+    return found.length ? found.map(t => topicLabel(sub, t)) : [label];
+  });
+  return [...new Set(labels)];
 }
 
 // "Topics covered" dropdown, shown only for subcluster-level questions
@@ -3337,7 +3370,7 @@ function renderQuestionCard(q, indexInSub, totalInSub, isUnlinked = false, visib
   card.append(head, stem, handler.renderCardBody(q));
   if (!q.topicUid && q.coveredTopics?.length) {
     const row = el('div', 'fib-answers-row');
-    row.append(el('span', 'fib-label', 'Topics covered:'), ...q.coveredTopics.map(name => el('span', 'tag meta-pill', name)));
+    row.append(el('span', 'fib-label', 'Topics covered:'), ...coveredLabels(groupSubclusters().get(q.subKey), q).map(name => el('span', 'tag meta-pill', name)));
     card.append(row);
   }
   return card;
@@ -3587,7 +3620,7 @@ function renderQuestionsTable() {
     tr.append(
       cell('#', String(start + idx + 1)),
       cell('Question ID', q.id + (issue ? ' ⚠' : '')),
-      cell('Topic / Lesson', topic ? topic.topic : (sub ? (q.coveredTopics?.length ? 'Covers: ' + q.coveredTopics.join(', ') : '—') : 'Unlinked')),
+      cell('Topic / Lesson', topic ? topic.topic : (sub ? (q.coveredTopics?.length ? 'Covers: ' + coveredLabels(sub, q).join(', ') : '—') : 'Unlinked')),
       cell('Cluster & Subcluster', sub ? [sub.majorCluster, sub.name].filter(Boolean).join(' → ') : '—'),
       cell('Program / Grade', (topic ? [topic.program, topic.grade] : [subValues(sub, 'program'), subValues(sub, 'grade')]).filter(Boolean).join(' · ') || '—'),
       cell('Type', handler.id === '__unsupported__' ? q.type : handler.shortLabel),
@@ -4128,7 +4161,7 @@ function buildExportRows() {
         q.id, String(qIdx + 1), q.type, f.questionText,
         f.optionA, f.optionB, f.optionC, f.optionD,
         f.correctOption, f.acceptedAnswers, f.extraData,
-        topic ? '' : encodeAcceptedAnswers(q.coveredTopics)
+        topic ? '' : encodeAcceptedAnswers(coveredLabels(sub, q))
       ]);
     });
 
