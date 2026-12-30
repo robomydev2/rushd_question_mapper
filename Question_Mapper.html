@@ -1,0 +1,4576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+document.documentElement.classList.add('restoring-workspace');
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+</script>
+<title>Question Mapper · Curriculum Workspace</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#20223a;
+  --muted:#5e647a;
+  --line:#e2e5ef;
+  --soft:#f4f5fa;
+  --panel:#ffffff;
+  --violet:#5936c4;
+  --violet-dark:#4323a4;
+  --lavender:#f0ebff;
+  --dark:#201833;
+  --lime:#e1fa99;
+  --green:#1f6b46;
+  --green-bg:#edf8f2;
+  --green-line:#bfe3cf;
+  --amber:#8a4b00;
+  --amber-bg:#fff8eb;
+  --amber-line:#edd29c;
+  --danger:#9b2138;
+  --danger-bg:#fff0f2;
+  --danger-line:#f0c7d0;
+  font:16px/1.5 "Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--soft)}
+html.restoring-workspace body{visibility:hidden}
+body{margin:0;background:var(--soft);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.48}
+button,input,select,textarea{outline-offset:3px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #8464e4}
+
+.wrap{width:min(1440px,100% - 64px);margin-inline:auto}
+.top{background:var(--dark);color:#fff}
+.brand{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff23}
+.brand-name{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:.015em}
+.mark{width:33px;height:33px;display:grid;place-items:center;border-radius:9px;background:var(--lime);color:#28203e}
+.mark i{display:block;width:14px;height:14px;background:linear-gradient(90deg,currentColor 38%,transparent 38% 61%,currentColor 61%);mask:linear-gradient(currentColor 38%,transparent 38% 61%,currentColor 61%)}
+.brand-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.local{color:#e1d9f1;font-size:.86rem;display:flex;align-items:center;gap:8px}
+.local:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.hero{position:relative;overflow:hidden}
+.hero:after{content:"";pointer-events:none;position:absolute;right:-120px;top:-230px;width:625px;height:625px;border-radius:50%;border:1px solid #b699fd40;box-shadow:0 0 0 30px #b699fd15,0 0 0 63px #b699fd16,0 0 0 102px #b699fd14,0 0 0 144px #b699fd0e;transform:scaleY(.79) rotate(-22deg)}
+.hero .wrap{position:relative;z-index:1;padding:18px 0 22px}
+.eyebrow{margin:0 0 6px;text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;font-weight:750;color:#ddd1f8}
+.hero h1{font-size:clamp(1.65rem,2.8vw,2.35rem);letter-spacing:-.035em;line-height:1.1;margin:0 0 6px;font-weight:720}
+.hero p:last-child{max-width:740px;color:#eee6fa;margin:0;font-size:.96rem}
+
+main.wrap{position:relative;margin-top:18px;margin-bottom:36px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 3px 12px #26224707;min-width:0}
+
+.notice{position:sticky;top:10px;z-index:40;display:flex;align-items:center;gap:10px;border:1px solid #d5c8fa;background:#f4efff;color:#412685;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:.9rem;overflow-wrap:anywhere;box-shadow:0 8px 24px #1a142c24}
+.notice.error{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-line)}
+.notice.success{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+.notice-text{flex:1;min-width:0}
+[hidden]{display:none!important}
+
+.button{min-height:38px;border:1px solid #d9dcea;border-radius:8px;background:#fff;color:var(--ink);padding:7px 13px;font-weight:650;font-size:.88rem;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.button:hover:not(:disabled){background:#f7f5ff;border-color:#b7a8e8}
+.button.primary{background:var(--violet);border-color:var(--violet);color:#fff}
+.button.primary:hover:not(:disabled){background:var(--violet-dark);border-color:var(--violet-dark)}
+.button.light{background:var(--lavender);color:var(--violet-dark);border-color:#e5dfff}
+.button.light:hover:not(:disabled){background:#e5dcff}
+.button.danger{color:var(--danger)}
+.button.danger-solid{background:#b3261e;border-color:#b3261e;color:#fff}
+.button.danger-solid:hover:not(:disabled){background:#8f1d17}
+.button.sm{min-height:31px;padding:4px 9px;font-size:.81rem}
+.text-button{background:none;border:0;border-radius:6px;color:var(--violet-dark);padding:4px 7px;font-weight:650;font-size:.84rem}
+.text-button:hover:not(:disabled){background:var(--lavender)}
+.text-button.danger{color:#a3201a}
+.text-button.danger:hover:not(:disabled){background:#fde8e6}
+
+.top-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin-bottom:14px}
+.top-bar-left{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.top-bar-right{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-left:auto}
+.storage-status{font-size:.84rem;color:var(--muted)}
+
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.metric{padding:14px 16px;text-align:left}
+button.metric{width:100%;font:inherit;color:inherit;cursor:pointer}
+button.metric:hover{border-color:#d6a23d;background:#fffdf7}
+.metric span{display:block;color:var(--muted);font-size:.83rem;font-weight:600}
+.metric strong{display:block;margin-top:2px;font-size:1.75rem;line-height:1.15;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.metric small{display:block;margin-top:3px;color:var(--muted);font-size:.78rem}
+.metric.warn strong{color:var(--amber)}
+.metric.good strong{color:var(--green)}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.section-head h2{margin:0;font-size:1.38rem;letter-spacing:-.025em}
+.section-head p{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.section-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+
+.tabs{display:flex;gap:3px;background:#e9eaf4;border:1px solid #e0e2ef;border-radius:10px;padding:4px}
+.tabs button{padding:7px 13px;border:0;border-radius:7px;background:transparent;color:#555771;font-size:.86rem;font-weight:700}
+.tabs [aria-selected=true]{color:var(--violet-dark);background:#fff;box-shadow:0 1px 4px #26224716}
+
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--line)}
+.action-group{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+.filters{display:grid;grid-template-columns:minmax(200px,2fr) repeat(5,minmax(120px,1fr)) auto;align-items:end;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
+label{display:block;color:#444962;font-weight:650;font-size:.84rem}
+input:not([type=file]):not([type=checkbox]):not([type=radio]),select,textarea{display:block;width:100%;min-height:38px;border:1px solid #d9dcea;border-radius:7px;padding:7px 10px;margin-top:4px;background:#fff;color:var(--ink);font-weight:400;font-size:.92rem}
+textarea{resize:vertical;line-height:1.45}
+select{appearance:none;padding-right:29px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%235e647a' stroke-width='1.6'/%3E%3C/svg%3E");background-size:16px;background-position:right 8px center;background-repeat:no-repeat}
+
+.statusline{min-height:44px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:8px 16px;color:var(--muted);font-size:.85rem;border-bottom:1px solid var(--line);background:#faf9fe}
+.statusline b{color:var(--ink)}
+
+.empty{padding:42px 20px 46px;text-align:center;background:radial-gradient(ellipse at top,#f7f3ff,#fff 78%)}
+.empty-art{width:56px;height:52px;border:1px solid #d8cdf6;background:#ede5ff;border-radius:13px;margin:0 auto 12px;display:grid;place-items:center}
+.empty-art span{width:26px;height:20px;border:2px solid #6045a8;border-radius:4px;background:linear-gradient(90deg,transparent 44%,#6045a8 44% 53%,transparent 53%),linear-gradient(transparent 25%,#6045a8 25% 36%,transparent 36% 65%,#6045a8 65% 76%,transparent 76%)}
+.empty h3{margin:0 0 6px;font-size:1.22rem}
+.empty p{max-width:540px;margin:0 auto 16px;color:var(--muted);font-size:.93rem}
+.empty .action-group{justify-content:center}
+
+.tree-wrap{padding:14px 16px 18px}
+.tree-list,.tree-children{list-style:none;margin:0;padding:0}
+.tree-children{margin:0 0 0 18px;padding:0 0 0 20px}
+.tree-item{position:relative;min-width:0;padding-top:7px}
+.tree-children>.tree-item:before,.tree-children>.tree-item:after{content:"";position:absolute;pointer-events:none;left:-20px;border-color:#c3b7e0;border-style:solid}
+.tree-children>.tree-item:before{top:0;bottom:0;border-width:0 0 0 1px}
+.tree-children>.tree-item:last-child:before{bottom:auto;height:25px}
+.tree-children>.tree-item:after{top:24px;width:20px;border-width:1px 0 0}
+
+.tree-node>summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:40px;padding:7px 12px;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:9px;font-size:.92rem}
+.tree-node>summary::-webkit-details-marker{display:none}
+.tree-node>summary:hover{border-color:#b7a8e8;background:#f7f4ff}
+.tree-major>summary{background:var(--lavender);border-color:#e4dafc;color:#38266f;font-weight:700}
+.tree-sub>summary{background:#f6f4fb;color:#41366c;font-weight:650}
+.tree-topic>summary{background:#fff;border-color:#dcdff0;font-weight:650}
+.sub-add{margin-left:auto}
+.cover-field{margin-bottom:13px}
+.cover-dd>summary{display:flex;justify-content:space-between;align-items:center;min-height:38px;margin-top:4px;padding:7px 10px;border:1px solid #d9dcea;border-radius:7px;background:#fff;cursor:pointer;list-style:none;font-size:.92rem}
+.cover-dd>summary::-webkit-details-marker{display:none}
+.cover-dd>summary:after{content:"▾";color:var(--muted)}
+.cover-dd[open]>summary:after{content:"▴"}
+.cover-list{max-height:200px;overflow:auto;margin-top:4px;border:1px solid #d9dcea;border-radius:7px;background:#fff;padding:4px}
+.cover-option{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;font-weight:500;cursor:pointer;overflow-wrap:anywhere}
+.cover-option:hover{background:var(--lavender)}
+.cover-option input{flex:none;width:16px;height:16px;margin:0;accent-color:var(--violet)}
+.sub-questions{display:grid;gap:9px;margin:9px 0 2px 18px}
+.tree-topic[open]>summary{border-radius:9px 9px 0 0;background:#faf9ff;border-color:#c9bfe8}
+
+.tree-chevron{display:grid;place-items:center;flex:none;width:19px;height:19px;color:var(--violet-dark)}
+.tree-chevron:before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .12s}
+.tree-node[open]>summary .tree-chevron:before{transform:rotate(45deg) translate(-1px,-1px)}
+.tree-number{flex:none;color:var(--violet-dark);font-size:.81rem;font-weight:700;font-variant-numeric:tabular-nums}
+.tree-label{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.tree-badges{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+
+.tag{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 8px;border-radius:99px;font-size:.77rem;font-weight:650;white-space:normal;overflow-wrap:anywhere}
+.tag.program{background:#eeebfb;color:#48368d}
+.tag.program.ips{background:#e2f0f7;color:#185979}
+.tag.grade{background:#eaf0fb;color:#354d79}
+.tag.age{background:#f1effa;color:#4a3b7a}
+.tag.id{background:#f2f3f8;color:#474c66;font-family:ui-monospace,Consolas,monospace;font-weight:600;border-radius:5px}
+.tag.qcount{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.tag.qcount.has-q{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+.tag.type-mcq{background:#ede9fe;color:#4b2aad}
+.tag.type-fib{background:#e1f3ec;color:#1b6647}
+.tag.type-audio{background:#e6effc;color:#1a4b8c}
+.tag.type-unsupported{background:#f8e8ee;color:#983851}
+.tag.incomplete{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-line)}
+.tag.meta-pill{background:#f4f5fa;color:var(--muted);border:1px solid var(--line)}
+.audio-criteria-box{padding:8px 10px;border-radius:7px;background:#f5f8fe;border:1px solid #d5e2f7;font-size:.84rem;color:#243b61;display:grid;gap:2px}
+.audio-sim-box{padding:11px 12px;border:1px dashed #9cb7e8;border-radius:9px;background:#f5f8fe;display:grid;gap:7px}
+
+.topic-body{border:1px solid #c9bfe8;border-top:0;border-radius:0 0 9px 9px;background:#fcfbfe;padding:12px 14px}
+.topic-meta-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
+.topic-questions{display:grid;gap:9px}
+.topic-empty-msg{margin:0 0 10px;padding:10px 12px;border-radius:8px;background:#fff;border:1px dashed #d5d8e8;color:var(--muted);font-size:.87rem}
+.topic-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+
+.q-card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px 13px;display:grid;gap:8px}
+.q-card:hover{border-color:#c8bee8}
+.q-card-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.q-card-id{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.q-order{font-weight:750;font-size:.84rem;color:var(--violet-dark);font-variant-numeric:tabular-nums}
+.q-actions{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.q-stem{margin:0;font-size:.95rem;font-weight:600;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.blank-slot{display:inline-block;min-width:56px;padding:0 7px;margin-inline:2px;border-bottom:2px solid var(--violet);background:var(--lavender);color:var(--violet-dark);border-radius:4px 4px 0 0;font-weight:700;text-align:center}
+
+.mcq-options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px}
+.mcq-opt{display:flex;align-items:flex-start;gap:7px;padding:6px 9px;border-radius:7px;border:1px solid var(--line);background:#fafafe;font-size:.86rem;overflow-wrap:anywhere}
+.mcq-opt.is-correct{border-color:var(--green-line);background:var(--green-bg);color:var(--green);font-weight:650}
+.mcq-opt-key{flex:none;width:20px;height:20px;border-radius:50%;background:#e6e8f4;color:#454865;font-size:.76rem;font-weight:750;display:grid;place-items:center}
+.mcq-opt.is-correct .mcq-opt-key{background:var(--green);color:#fff}
+
+.fib-answers-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.84rem}
+.fib-label{color:var(--muted);font-weight:650}
+.answer-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:var(--green-bg);border:1px solid var(--green-line);color:var(--green);font-size:.82rem;font-weight:650}
+.answer-chip button{border:0;background:none;color:inherit;font-weight:700;font-size:.95rem;line-height:1;padding:0 2px;border-radius:50%}
+.answer-chip button:hover{background:#cbead8}
+
+.unlinked-card{margin-bottom:14px;border:1px solid var(--amber-line);background:var(--amber-bg)}
+.unlinked-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:13px 16px;border-bottom:1px solid var(--amber-line)}
+.unlinked-head h3{margin:0;font-size:1.05rem;color:var(--amber)}
+.unlinked-head p{margin:2px 0 0;font-size:.84rem;color:#6c450c}
+.unlinked-list{padding:12px 16px;display:grid;gap:9px}
+
+.scroll{overflow:auto;max-height:540px}
+table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;font-size:.88rem}
+th,td{border-bottom:1px solid #ebedf4;vertical-align:top;padding:10px 12px;min-width:110px;max-width:320px;white-space:pre-wrap;overflow-wrap:anywhere}
+th{position:sticky;top:0;z-index:2;background:#f0f0f8;color:#454865;font-size:.81rem;font-weight:750;white-space:nowrap}
+tr:hover td{background:#faf9ff}
+.page-bar{padding:9px 16px;min-height:48px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+
+/* Dialogs */
+dialog{border:1px solid var(--line);border-radius:15px;width:min(760px,100% - 24px);max-height:92dvh;padding:0;color:var(--ink);box-shadow:0 25px 75px #16112355}
+dialog::backdrop{background:#1a142c9e}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+dialog[open]>form{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;overflow:hidden}
+.dialog-head,.dialog-foot{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);flex:none}
+.dialog-head h2{margin:0;font-size:1.2rem}
+.dialog-body{padding:15px 18px;overflow:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+.dialog-foot{border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end;flex-wrap:wrap}
+
+.topic-context-banner{padding:10px 12px;border-radius:9px;background:var(--lavender);color:#37266d;margin-bottom:13px;font-size:.86rem}
+.topic-context-banner strong{display:block;font-size:.95rem;margin-bottom:2px}
+
+.type-selector-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:6px 0 14px}
+.type-pill{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;text-align:left;display:grid;gap:2px}
+.type-pill:hover:not(:disabled){border-color:#b7a8e8;background:#faf8ff}
+.type-pill[aria-pressed=true]{border-color:var(--violet);background:var(--lavender);box-shadow:0 0 0 1px var(--violet) inset}
+.type-pill strong{font-size:.9rem;color:var(--ink)}
+.type-pill small{font-size:.76rem;color:var(--muted)}
+.type-pill:disabled{background:#f7f7fb;opacity:.62}
+
+.editor-section{display:grid;gap:12px}
+.stem-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.stem-preview{padding:9px 11px;border-radius:8px;background:#f8f7fc;border:1px solid var(--line);font-size:.9rem}
+.stem-preview small{display:block;color:var(--muted);font-size:.76rem;margin-bottom:3px}
+
+.mcq-editor-rows{display:grid;gap:8px}
+.mcq-editor-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.mcq-editor-row.is-selected{border-color:var(--green-line);background:var(--green-bg)}
+.mcq-editor-row input[type=text]{margin-top:0}
+.mcq-radio-label{display:inline-flex;align-items:center;gap:5px;margin:0;cursor:pointer;font-size:.83rem;color:var(--ink);white-space:nowrap}
+.mcq-radio-label input[type=radio]{width:17px;height:17px;margin:0;accent-color:var(--green)}
+
+.fib-add-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.fib-chips-box{display:flex;flex-wrap:wrap;gap:6px;min-height:38px;padding:8px;border:1px dashed #cfd4e6;border-radius:8px;background:#fafafe;align-items:center}
+.fib-empty-hint{color:var(--muted);font-size:.83rem}
+.fib-check-row{display:flex;align-items:center;gap:8px;margin-top:2px;font-weight:500;cursor:pointer}
+.fib-check-row input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--violet)}
+
+.sandbox-details{border:1px solid var(--line);border-radius:9px;background:#f4f5fa;padding:8px 12px}
+.sandbox-details>summary{cursor:pointer;font-size:.84rem;font-weight:650;color:var(--muted);user-select:none}
+.sandbox-details[open]>summary{margin-bottom:8px;color:var(--ink)}
+.sandbox-box{display:grid;gap:7px}
+.sandbox-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.sandbox-row input{margin-top:0}
+.sandbox-result{font-size:.85rem;font-weight:650}
+.sandbox-result.ok{color:var(--green)}
+.sandbox-result.no{color:var(--danger)}
+
+.dialog-error{margin:10px 0 0;padding:8px 11px;border-radius:8px;background:var(--danger-bg);border:1px solid var(--danger-line);color:var(--danger);font-size:.86rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+.readiness-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.readiness-stat{padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#faf9fe}
+.readiness-stat span{display:block;font-size:.79rem;color:var(--muted)}
+.readiness-stat strong{font-size:1.35rem}
+.readiness-list{display:grid;gap:6px;max-height:260px;overflow:auto}
+.readiness-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:.86rem}
+
+.confirm-dialog{width:min(460px,calc(100% - 24px))}
+.confirm-message{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+
+.preview-choice{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-bottom:6px}
+.preview-choice:hover{background:#f7f4ff;border-color:#b7a8e8}
+.preview-choice.selected{border-color:var(--violet);background:var(--lavender)}
+.preview-choice.correct{border-color:var(--green-line);background:var(--green-bg);color:var(--green);font-weight:650}
+.preview-choice.wrong{border-color:var(--danger-line);background:var(--danger-bg);color:var(--danger)}
+
+@media(max-width:1020px){
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters .search-label{grid-column:1/-1}
+}
+@media(max-width:640px){
+  body{overflow-x:clip}
+  .wrap{width:calc(100% - 24px)}
+  .button{white-space:normal;max-width:100%}
+  .filters{grid-template-columns:1fr}
+  .tree-children{margin-left:10px;padding-left:12px}
+  .tree-children>.tree-item:before,.tree-children>.tree-item:after{left:-12px}
+  .tree-children>.tree-item:after{width:12px}
+  .tree-item,.tree-node,.topic-body,.q-card,.audio-criteria-box{min-width:0;max-width:100%}
+  .mcq-editor-row,.fib-add-row,.sandbox-row{grid-template-columns:1fr}
+  #tableScroll{max-height:none;overflow:visible}
+  #tableView table,#tableView tbody,#tableView tr,#tableView td{display:block;width:100%;max-width:100%;min-width:0}
+  #tableView thead{display:none}
+  #tableView tr{margin:10px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 10px;width:auto}
+  #tableView td{border-bottom:1px dashed #eceef5;padding:6px 0}
+  #tableView td:last-child{border-bottom:0;padding-top:8px}
+  #tableView td::before{content:attr(data-label);display:block;font-size:.73rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap brand">
+    <div class="brand-name"><span class="mark" aria-hidden="true"><i></i></span> Curriculum Workspace</div>
+    <div class="brand-right"><span class="local">Single HTML file · Works offline</span></div>
+  </div>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Assessment Authoring Stage</p>
+      <h1>Question Mapper</h1>
+      <p>Upload your Cluster Map CSV (or compile multiple Mapped Question CSVs from different domain experts), add MCQ, Fill in the Blanks, and Audio Response questions under each subcluster or topic, and export one clean CSV.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" id="notice" role="status" hidden></div>
+
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <button type="button" class="button primary" id="uploadClusterBtn">Upload Cluster Map CSV…</button>
+      <button type="button" class="button" id="uploadQuestionsBtn">Compile / Import Question CSV(s)…</button>
+      <button type="button" class="button light" id="loadSampleBtn">Load sample data</button>
+      <input type="file" id="clusterFileInput" accept=".csv,text/csv,.tsv,text/tab-separated-values" hidden>
+      <input type="file" id="questionsFileInput" accept=".csv,text/csv,.tsv,text/tab-separated-values" multiple hidden>
+    </div>
+    <div class="top-bar-right">
+      <span id="saveStatus" class="storage-status" role="status">Saved in this browser</span>
+      <button type="button" class="button" id="undoBtn" disabled>Undo</button>
+      <button type="button" class="button danger" id="clearAllBtn" disabled>Clear workspace</button>
+    </div>
+  </div>
+
+  <section class="metrics" aria-label="Workspace summary">
+    <div class="card metric"><span>Topics / Lessons</span><strong id="statTopics">0</strong><small id="statClusters">0 major clusters</small></div>
+    <div class="card metric" id="statMappedCard"><span>Subclusters with Questions</span><strong id="statMapped">0</strong><small id="statUnmapped">0 without questions</small></div>
+    <div class="card metric"><span>Total Questions</span><strong id="statQuestions">0</strong><small id="statBreakdown">0 MCQ · 0 Fill in the Blanks · 0 Audio</small></div>
+    <button type="button" class="card metric" id="statUnlinkedCard" hidden><span>Unlinked Questions</span><strong id="statUnlinked">0</strong><small>Click to jump and assign to a subcluster or topic</small></button>
+  </section>
+
+  <section class="card unlinked-card" id="unlinkedSection" hidden aria-labelledby="unlinkedTitle">
+    <div class="unlinked-head">
+      <div>
+        <h3 id="unlinkedTitle">Unlinked questions</h3>
+        <p>These questions are not linked to the current Cluster Map yet. Assign each one to a subcluster or topic.</p>
+      </div>
+      <div class="action-group">
+        <button type="button" class="button sm" id="addUnlinkedBtn">+ Add general question</button>
+      </div>
+    </div>
+    <div class="unlinked-list" id="unlinkedList"></div>
+  </section>
+
+  <div class="section-head">
+    <div>
+      <h2 id="viewHeading">Cluster Question Tree</h2>
+      <p id="sourceInfo">No Cluster Map CSV loaded yet.</p>
+    </div>
+    <div class="section-tools">
+      <div class="tabs" role="tablist" aria-label="Workspace view">
+        <button type="button" role="tab" id="treeTab" aria-selected="true" aria-controls="treeView">Cluster tree</button>
+        <button type="button" role="tab" id="tableTab" aria-selected="false" tabindex="-1" aria-controls="tableView">Questions table</button>
+      </div>
+      <button type="button" class="button light" id="readinessBtn" disabled>Readiness check</button>
+      <button type="button" class="button primary" id="exportBtn" disabled>Download Question Map CSV</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="actions">
+      <div class="action-group">
+        <button type="button" class="button sm" id="expandAllBtn" disabled>Expand all</button>
+        <button type="button" class="button sm" id="collapseAllBtn" disabled>Collapse all</button>
+      </div>
+      <div class="action-group">
+        <button type="button" class="button sm" id="downloadTemplateBtn">Download blank Questions CSV template</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <label class="search-label">Search topics, IDs, or questions
+        <input id="searchInput" type="search" placeholder="Search lesson, cluster, ID, question, or answer" autocomplete="off">
+      </label>
+      <label>Program
+        <select id="programFilter"><option value="">All programs</option></select>
+      </label>
+      <label>Grade
+        <select id="gradeFilter"><option value="">All grades</option></select>
+      </label>
+      <label>Cluster
+        <select id="clusterFilter"><option value="">All clusters</option></select>
+      </label>
+      <label>Question type
+        <select id="typeFilter">
+          <option value="">All types</option>
+          <option value="MCQ">MCQ</option>
+          <option value="Fill in the Blanks">Fill in the Blanks</option>
+          <option value="Audio Response">Audio Response</option>
+        </select>
+      </label>
+      <label>Coverage
+        <select id="coverageFilter">
+          <option value="">All subclusters</option>
+          <option value="missing">Subclusters with 0 questions</option>
+          <option value="has">Subclusters with questions</option>
+        </select>
+      </label>
+      <button type="button" class="button" id="clearFiltersBtn" disabled>Clear</button>
+    </div>
+
+    <div class="statusline"><span id="statusSummary">Upload your Cluster Map CSV to start adding questions.</span><span id="filterSummary"></span></div>
+
+    <section id="treeView" role="tabpanel" aria-labelledby="treeTab">
+      <div id="emptyState" class="empty">
+        <div class="empty-art" aria-hidden="true"><span></span></div>
+        <h3>Start by uploading your Cluster Map CSV or compiling Question CSVs</h3>
+        <p>Upload the CSV downloaded from the <strong>Syllabus &amp; Cluster Mapper</strong>, or select one or multiple <strong>Mapped Question CSV</strong> files from different domain experts to compile them together. You can also try the built-in sample right away.</p>
+        <div class="action-group">
+          <button type="button" class="button primary" id="emptyUploadClusterBtn">Upload Cluster Map CSV…</button>
+          <button type="button" class="button" id="emptyUploadSavedBtn">Compile / Import Question CSV(s)…</button>
+          <button type="button" class="button light" id="emptySampleBtn">Try sample cluster &amp; questions</button>
+        </div>
+      </div>
+      <div id="treeContainer" class="tree-wrap" hidden></div>
+    </section>
+
+    <section id="tableView" role="tabpanel" aria-labelledby="tableTab" hidden>
+      <div id="tableEmpty" class="empty" hidden>
+        <h3>No questions match your current filters</h3>
+        <p>Add questions under any subcluster or topic in the Cluster tree, or clear your search/filters.</p>
+      </div>
+      <div class="scroll" id="tableScroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Question ID</th>
+              <th>Topic / Lesson</th>
+              <th>Major Cluster &amp; Subcluster</th>
+              <th>Program / Grade</th>
+              <th>Type</th>
+              <th>Question Text</th>
+              <th>Answer Summary</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="page-bar" id="pageBar">
+        <span id="pageInfo"></span>
+        <div class="action-group">
+          <button type="button" class="button sm" id="prevPageBtn">Previous</button>
+          <button type="button" class="button sm" id="nextPageBtn">Next</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Question Editor Dialog -->
+<dialog id="questionDialog" aria-labelledby="questionDialogTitle">
+  <form id="questionForm" novalidate>
+    <div class="dialog-head">
+      <h2 id="questionDialogTitle">Add Question</h2>
+      <button type="button" class="button sm" data-close="questionDialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div id="questionTopicBanner" class="topic-context-banner"></div>
+      <div id="coverField" class="cover-field" hidden></div>
+      <label style="margin-bottom:4px">Question type</label>
+      <div id="typeSelector" class="type-selector-grid" role="group" aria-label="Question type"></div>
+      <div id="questionEditorMount" class="editor-section"></div>
+      <div id="questionFormError" class="dialog-error" role="alert" hidden></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="button" data-close="questionDialog">Cancel</button>
+      <button type="submit" class="button primary" id="saveQuestionBtn">Save question</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Assign / Move Question to Topic Dialog -->
+<dialog id="assignDialog" aria-labelledby="assignDialogTitle">
+  <form id="assignForm">
+    <div class="dialog-head">
+      <h2 id="assignDialogTitle">Assign Question to Subcluster or Topic</h2>
+      <button type="button" class="button sm" data-close="assignDialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p id="assignQuestionPreview" style="margin-top:0;font-weight:600"></p>
+      <label>Filter subclusters and topics
+        <input id="assignSearch" type="search" placeholder="Search subcluster, cluster, topic, or Node ID" autocomplete="off">
+      </label>
+      <label style="margin-top:10px">Select destination Subcluster or Topic
+        <select id="assignTopicSelect" size="10" style="min-height:220px"></select>
+      </label>
+      <div id="assignError" class="dialog-error" role="alert" hidden></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="button" data-close="assignDialog">Cancel</button>
+      <button type="submit" class="button primary">Move question here</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Student Try-Out Preview Dialog -->
+<dialog id="previewDialog" aria-labelledby="previewDialogTitle">
+  <div class="dialog-head">
+    <h2 id="previewDialogTitle">Student Preview</h2>
+    <button type="button" class="button sm" data-close="previewDialog">Close</button>
+  </div>
+  <div class="dialog-body" id="previewBody"></div>
+  <div class="dialog-foot">
+    <button type="button" class="button primary" data-close="previewDialog">Done</button>
+  </div>
+</dialog>
+
+<!-- Readiness Check Dialog -->
+<dialog id="readinessDialog" aria-labelledby="readinessTitle">
+  <div class="dialog-head">
+    <h2 id="readinessTitle">Pre-Export Readiness Check</h2>
+    <button type="button" class="button sm" data-close="readinessDialog">Close</button>
+  </div>
+  <div class="dialog-body">
+    <div class="readiness-grid" id="readinessStats"></div>
+    <p id="readinessMessage" style="margin:0 0 10px;font-weight:600"></p>
+    <div id="readinessList" class="readiness-list"></div>
+  </div>
+  <div class="dialog-foot">
+    <button type="button" class="button" data-close="readinessDialog">Go back and add more</button>
+    <button type="button" class="button primary" id="readinessDownloadBtn">Download Question Map CSV</button>
+  </div>
+</dialog>
+
+<!-- Confirm Dialog -->
+<dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="confirmTitle">
+  <div class="dialog-head"><h2 id="confirmTitle">Please confirm</h2></div>
+  <div class="dialog-body"><p id="confirmMessage" class="confirm-message"></p></div>
+  <div class="dialog-foot">
+    <button type="button" class="button" id="confirmCancelBtn">Cancel</button>
+    <button type="button" class="button danger-solid" id="confirmOkBtn">Confirm</button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+
+// =============================================================================
+// 1. CONSTANTS, CSV SCHEMA & HELPERS
+// =============================================================================
+const BLANK_TOKEN = '_____';
+const BLANK_RE = /(?<!_)_{3,}(?!_)|(?<![\p{L}\p{N}_])_{2}(?![\p{L}\p{N}_])|(?<!(?:^|[^\p{L}\p{N}_])_{2}[\p{L}\p{N}]+)(?<=[\p{L}\p{N}])_{2}(?![\p{L}\p{N}_])/gu;
+const DB_NAME = 'question-mapper-workspace';
+const DB_STORE = 'state';
+const LS_BACKUP_KEY = 'question-mapper.workspace.v1';
+const LS_OPEN_NODES_KEY = 'question-mapper.open-nodes.v1';
+const SS_WRITER_KEY = 'question-mapper.workspace-writer.v1';
+const SS_VIEW_KEY = 'question-mapper.view.v1';
+const PAGE_SIZE = 25;
+
+function encodeAcceptedAnswers(list) {
+  return (list || [])
+    .map(a => textValue(a).trim().replace(/\\/g, '\\\\').replace(/\|/g, '\\|'))
+    .filter(Boolean)
+    .join(' | ');
+}
+
+function decodeAcceptedAnswers(raw) {
+  const s = textValue(raw);
+  const out = [];
+  let cur = '';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === '\\' && i + 1 < s.length) {
+      const next = s[i + 1];
+      if (next === '|' || next === '\\') {
+        cur += next;
+        i++;
+        continue;
+      }
+    }
+    if (ch === '|') {
+      if (cur.trim()) out.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+
+const EXPORT_COLUMNS = [
+  'Tree number',
+  'Major cluster',
+  'Subcluster',
+  'Topic or lesson',
+  'Program',
+  'Grade',
+  'Node ID',
+  'Lesson ID',
+  'Question ID',
+  'Question Order',
+  'Question Type',
+  'Question Text',
+  'Option A',
+  'Option B',
+  'Option C',
+  'Option D',
+  'Correct Option',
+  'Accepted Answers',
+  'Extra Type Data',
+  'Covered Topics'
+];
+
+const byId = id => document.getElementById(id);
+const textValue = v => v == null ? '' : String(v);
+const normHeader = v => textValue(v).trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+const titleKey = v => textValue(v).trim().replace(/\s+/g, ' ').toLowerCase();
+const cleanId = v => textValue(v).replace(/^(\d+)\.0+$/, '$1').trim();
+const cleanIdList = v => textValue(v).split('|').map(cleanId).filter(Boolean).join(' | ');
+const uid = (prefix = 'id') => prefix + '-' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+
+function el(tag, className = '', text = '') {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== '') node.textContent = text;
+  return node;
+}
+
+function btn(label, className, onClick) {
+  const b = el('button', className, label);
+  b.type = 'button';
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+function announce(message, tone = 'info', action = null) {
+  const box = byId('notice');
+  if (!message) { box.hidden = true; box.replaceChildren(); return; }
+  box.className = 'notice' + (tone === 'error' ? ' error' : tone === 'success' ? ' success' : '');
+  const span = el('span', 'notice-text', message);
+  box.replaceChildren(span);
+  const actions = Array.isArray(action) ? action : action ? [action] : [];
+  actions.forEach((act, idx) => {
+    box.append(btn(act.label, idx === 0 ? 'button sm light' : 'button sm', () => {
+      if (!act.keepNotice) announce('');
+      act.run();
+    }));
+  });
+  box.append(btn('Dismiss', 'text-button', () => announce('')));
+  box.hidden = false;
+}
+
+// =============================================================================
+// 2. EXTENSIBLE QUESTION TYPE REGISTRY
+//    Phase 1 launches with MCQ and Fill in the Blanks.
+//    Future types (MSQ, Match the Following, etc.) plug into this registry
+//    without rewriting the tree, storage, undo, or CSV export engine.
+// =============================================================================
+const ARABIC_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+const ARABIC_STRIP_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+/gu;
+const hasArabicText = value => ARABIC_RE.test(textValue(value));
+
+function enforceNoArabicTyping(inputEl, onBlocked, onAllowedInput = null) {
+  const cleanArabic = () => {
+    const raw = inputEl.value;
+    const stripped = raw.replace(ARABIC_STRIP_RE, '');
+    if (stripped !== raw) {
+      const removed = raw.length - stripped.length;
+      const pos = Math.max(0, (inputEl.selectionStart ?? raw.length) - removed);
+      inputEl.value = stripped;
+      try { inputEl.setSelectionRange(pos, pos); } catch {}
+      if (typeof onBlocked === 'function') onBlocked();
+      return true;
+    }
+    return false;
+  };
+  inputEl.addEventListener('beforeinput', e => {
+    if (e.data && hasArabicText(e.data)) {
+      e.preventDefault();
+      if (typeof onBlocked === 'function') onBlocked();
+    }
+  });
+  inputEl.addEventListener('input', () => {
+    if (cleanArabic()) return;
+    if (typeof onAllowedInput === 'function') onAllowedInput();
+  });
+}
+
+function isArabicFib(obj) {
+  if (!obj) return false;
+  if (obj.fibSelectMode === 'options') return true;
+  if (Array.isArray(obj.acceptedAnswers) && obj.acceptedAnswers.some(hasArabicText)) return true;
+  if (Array.isArray(obj.options) && obj.options.some(hasArabicText)) return true;
+  return false;
+}
+
+function seedOptionsFromAccepted(draft) {
+  if (!Array.isArray(draft.options)) draft.options = ['', '', '', ''];
+  else while (draft.options.length < 4) draft.options.push('');
+  const hasAnyOpt = draft.options.some(o => textValue(o).trim());
+  const nonEmpty = (draft.acceptedAnswers || []).map(a => textValue(a).trim()).filter(Boolean);
+  if (!hasAnyOpt && nonEmpty.length) {
+    draft.options[0] = nonEmpty[0];
+    if (!Number.isInteger(draft.correctIndex) || draft.correctIndex < 0) draft.correctIndex = 0;
+  }
+}
+
+function parseMcqCorrectOption(rawCorrect, options) {
+  let correctIndex = -1;
+  const mapKey = textValue(rawCorrect).trim().toLowerCase();
+  if (mapKey === 'a' || mapKey === 'option a' || mapKey === '1') correctIndex = 0;
+  else if (mapKey === 'b' || mapKey === 'option b' || mapKey === '2') correctIndex = 1;
+  else if (mapKey === 'c' || mapKey === 'option c' || mapKey === '3') correctIndex = 2;
+  else if (mapKey === 'd' || mapKey === 'option d' || mapKey === '4') correctIndex = 3;
+  else if (mapKey) {
+    correctIndex = options.findIndex(opt => titleKey(opt) === titleKey(rawCorrect));
+  }
+  return correctIndex;
+}
+
+function renderMcqOptionsEditor(optsWrap, draft, radioGroupName, onUpdate) {
+  if (!Array.isArray(draft.options)) draft.options = ['', '', '', ''];
+  while (draft.options.length < 4) draft.options.push('');
+  optsWrap.replaceChildren();
+  const letters = ['A', 'B', 'C', 'D'];
+  const rowEls = [];
+
+  letters.forEach((letter, idx) => {
+    const row = el('div', 'mcq-editor-row' + (draft.correctIndex === idx ? ' is-selected' : ''));
+    const badge = el('span', 'tag meta-pill', 'Option ' + letter);
+    const input = el('input');
+    input.type = 'text';
+    input.dir = 'auto';
+    input.placeholder = `Enter Option ${letter}`;
+    input.value = draft.options[idx] || '';
+    input.addEventListener('input', () => {
+      draft.options[idx] = input.value;
+      onUpdate();
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const allInputs = optsWrap.querySelectorAll('input[type="text"]');
+        if (idx + 1 < allInputs.length) allInputs[idx + 1].focus();
+      }
+    });
+
+    const radioLabel = el('label', 'mcq-radio-label');
+    const radio = el('input');
+    radio.type = 'radio';
+    radio.name = radioGroupName;
+    radio.checked = draft.correctIndex === idx;
+    radio.addEventListener('change', () => {
+      draft.correctIndex = idx;
+      rowEls.forEach((r, i) => r.classList.toggle('is-selected', i === idx));
+      onUpdate();
+    });
+    radioLabel.append(radio, el('span', '', 'Correct'));
+
+    row.append(badge, input, radioLabel);
+    rowEls.push(row);
+    optsWrap.append(row);
+  });
+}
+
+function validateMcqOptionSet(draft, contextLabel = 'MCQ') {
+  const letters = ['A', 'B', 'C', 'D'];
+  const seenOpts = new Map();
+  for (let i = 0; i < 4; i++) {
+    const val = textValue(draft.options?.[i]).trim();
+    if (!val) {
+      return { message: `Please fill in Option ${letters[i]}. All 4 options are required for ${contextLabel}.` };
+    }
+    const norm = val.normalize('NFC').toLocaleLowerCase();
+    if (seenOpts.has(norm)) {
+      return { message: `Options ${seenOpts.get(norm)} and ${letters[i]} have the same text ("${val}"). All 4 ${contextLabel} options must be distinct.` };
+    }
+    seenOpts.set(norm, letters[i]);
+  }
+  if (!Number.isInteger(draft.correctIndex) || draft.correctIndex < 0 || draft.correctIndex > 3) {
+    return { message: `Please select which of the 4 options is the correct answer for ${contextLabel}.` };
+  }
+  return null;
+}
+
+function renderMcqOptionsCard(q) {
+  const wrap = el('div', 'mcq-options-grid');
+  const letters = ['A', 'B', 'C', 'D'];
+  letters.forEach((letter, idx) => {
+    const isCorrect = q.correctIndex === idx;
+    const item = el('div', 'mcq-opt' + (isCorrect ? ' is-correct' : ''));
+    item.dir = 'auto';
+    item.append(el('span', 'mcq-opt-key', isCorrect ? '✓' : letter), el('span', '', `${letter}. ${q.options?.[idx] || ''}`));
+    wrap.append(item);
+  });
+  return wrap;
+}
+
+function renderMcqPreviewChoices(container, q) {
+  const letters = ['A', 'B', 'C', 'D'];
+  let chosen = -1;
+  const choiceButtons = [];
+  const feedback = el('p', 'sandbox-result');
+  feedback.style.margin = '10px 0 0';
+
+  letters.forEach((letter, idx) => {
+    const b = el('button', 'preview-choice');
+    b.type = 'button';
+    b.dir = 'auto';
+    b.append(el('span', 'mcq-opt-key', letter), el('span', '', q.options?.[idx] || ''));
+    b.addEventListener('click', () => {
+      chosen = idx;
+      choiceButtons.forEach((cb, i) => {
+        cb.classList.remove('selected', 'correct', 'wrong');
+        if (i === chosen) cb.classList.add('selected');
+      });
+      feedback.textContent = '';
+    });
+    choiceButtons.push(b);
+    container.append(b);
+  });
+
+  const checkBtn = btn('Check Answer', 'button primary sm', () => {
+    if (chosen < 0) {
+      feedback.className = 'sandbox-result no';
+      feedback.textContent = 'Select an option first.';
+      return;
+    }
+    const hasKey = Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex < 4;
+    if (!hasKey) {
+      choiceButtons.forEach(cb => cb.classList.remove('correct', 'wrong'));
+      feedback.className = 'sandbox-result no';
+      feedback.textContent = 'No correct answer key is set for this question yet.';
+      return;
+    }
+    choiceButtons.forEach((cb, i) => {
+      cb.classList.remove('selected', 'correct', 'wrong');
+      if (i === q.correctIndex) cb.classList.add('correct');
+      else if (i === chosen) cb.classList.add('wrong');
+    });
+    const ok = chosen === q.correctIndex;
+    feedback.className = 'sandbox-result ' + (ok ? 'ok' : 'no');
+    feedback.textContent = ok ? '✓ Correct!' : `✕ Not quite. The correct answer is Option ${letters[q.correctIndex]}.`;
+  });
+  checkBtn.style.marginTop = '6px';
+  container.append(checkBtn, feedback);
+}
+
+const QUESTION_TYPES = {
+  'MCQ': {
+    id: 'MCQ',
+    label: 'MCQ (Multiple Choice)',
+    shortLabel: 'MCQ',
+    subtitle: '4 options · 1 correct answer',
+    badgeClass: 'type-mcq',
+    enabled: true,
+
+    createDraft() {
+      return { type: 'MCQ', questionText: '', options: ['', '', '', ''], correctIndex: -1 };
+    },
+
+    cloneData(q) {
+      return {
+        type: 'MCQ',
+        questionText: textValue(q.questionText),
+        options: [0, 1, 2, 3].map(i => textValue(q.options?.[i])),
+        correctIndex: Number.isInteger(q.correctIndex) ? q.correctIndex : -1
+      };
+    },
+
+    renderEditor(mount, draft, onUpdate) {
+      mount.replaceChildren();
+
+      const stemWrap = el('div');
+      const stemLabel = el('label', '', 'Question text');
+      const stemArea = el('textarea');
+      stemArea.rows = 3;
+      stemArea.dir = 'auto';
+      stemArea.placeholder = 'Enter the multiple-choice question…';
+      stemArea.value = draft.questionText;
+      stemArea.addEventListener('input', () => {
+        draft.questionText = stemArea.value;
+        onUpdate();
+      });
+      stemLabel.append(stemArea);
+      stemWrap.append(stemLabel);
+
+      const optsHead = el('div', 'stem-toolbar');
+      optsHead.append(el('label', '', 'Four options (select the 1 correct option)'));
+      const optsWrap = el('div', 'mcq-editor-rows');
+      renderMcqOptionsEditor(optsWrap, draft, 'mcqCorrectOption', onUpdate);
+
+      mount.append(stemWrap, optsHead, optsWrap);
+    },
+
+    validate(draft) {
+      if (!textValue(draft.questionText).trim()) {
+        return { message: 'Please enter the question text.' };
+      }
+      return validateMcqOptionSet(draft, 'MCQ');
+    },
+
+    normalizeForSave(draft) {
+      return {
+        type: 'MCQ',
+        questionText: draft.questionText.trim(),
+        options: draft.options.map(o => textValue(o).trim()),
+        correctIndex: draft.correctIndex
+      };
+    },
+
+    renderCardBody(q) {
+      return renderMcqOptionsCard(q);
+    },
+
+    summarizeText(q) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const idx = q.correctIndex;
+      const ans = idx >= 0 && idx < 4 ? `${letters[idx]}: ${q.options[idx]}` : 'No correct option';
+      return `Correct: ${ans}`;
+    },
+
+    renderStudentPreview(container, q) {
+      container.replaceChildren();
+      const stem = el('p', 'q-stem', q.questionText);
+      stem.dir = 'auto';
+      stem.style.marginBottom = '12px';
+      container.append(stem);
+      renderMcqPreviewChoices(container, q);
+    },
+
+    toCsvFields(q) {
+      const letters = ['Option A', 'Option B', 'Option C', 'Option D'];
+      const correctOpt = q.correctIndex >= 0 && q.correctIndex < 4 ? letters[q.correctIndex] : '';
+      const correctText = q.correctIndex >= 0 && q.correctIndex < 4 ? (q.options[q.correctIndex] || '') : '';
+      return {
+        questionText: q.questionText,
+        optionA: q.options[0] || '',
+        optionB: q.options[1] || '',
+        optionC: q.options[2] || '',
+        optionD: q.options[3] || '',
+        correctOption: correctOpt,
+        acceptedAnswers: correctText,
+        extraData: ''
+      };
+    },
+
+    fromCsvFields(obj) {
+      const options = [obj.optionA, obj.optionB, obj.optionC, obj.optionD].map(v => textValue(v).trim());
+      const rawCorrect = textValue(obj.correctOption).trim();
+      let correctIndex = parseMcqCorrectOption(rawCorrect, options);
+      if (correctIndex === -1 && textValue(obj.acceptedAnswers).trim()) {
+        correctIndex = options.findIndex(opt => titleKey(opt) === titleKey(obj.acceptedAnswers));
+      }
+      return {
+        type: 'MCQ',
+        questionText: textValue(obj.questionText).trim(),
+        options,
+        correctIndex
+      };
+    }
+  },
+
+  'Fill in the Blanks': {
+    id: 'Fill in the Blanks',
+    label: 'Fill in the Blanks',
+    shortLabel: 'Fill in the Blanks',
+    subtitle: '1 blank · ignores case/punctuation · Arabic uses options',
+    badgeClass: 'type-fib',
+    enabled: true,
+
+    createDraft() {
+      return {
+        type: 'Fill in the Blanks',
+        questionText: '',
+        acceptedAnswers: [],
+        options: ['', '', '', ''],
+        correctIndex: -1,
+        caseSensitive: false,
+        fibSelectMode: 'auto'
+      };
+    },
+
+    cloneData(q) {
+      const hasArabic = isArabicFib(q);
+      return {
+        type: 'Fill in the Blanks',
+        questionText: textValue(q.questionText),
+        acceptedAnswers: Array.isArray(q.acceptedAnswers) ? [...q.acceptedAnswers] : [],
+        options: [0, 1, 2, 3].map(i => textValue(q.options?.[i])),
+        correctIndex: Number.isInteger(q.correctIndex) ? q.correctIndex : -1,
+        caseSensitive: false,
+        fibSelectMode: q.fibSelectMode === 'options' || hasArabic ? 'options' : 'auto'
+      };
+    },
+
+    renderEditor(mount, draft, onUpdate) {
+      mount.replaceChildren();
+      if (!Array.isArray(draft.options)) draft.options = ['', '', '', ''];
+      while (draft.options.length < 4) draft.options.push('');
+
+      // 1. Question text + Insert Blank button + Live preview
+      const stemBlock = el('div');
+      const stemTop = el('div', 'stem-toolbar');
+      stemTop.append(el('label', '', `Question text (exactly 1 blank ${BLANK_TOKEN} per question)`));
+      const stemArea = el('textarea');
+      stemArea.rows = 3;
+      stemArea.dir = 'auto';
+      stemArea.placeholder = `Example: A tall plant with a woody trunk is called a ${BLANK_TOKEN}.`;
+      stemArea.value = draft.questionText;
+
+      const previewBox = el('div', 'stem-preview');
+      const updatePreview = () => {
+        const previewText = el('div', '');
+        previewText.dir = 'auto';
+        previewText.append(renderFormattedStem(draft.questionText || `Your sentence with ${BLANK_TOKEN} will appear here.`));
+        previewBox.replaceChildren(el('small', '', 'Blank preview (1 blank per question)'), previewText);
+      };
+
+      const ansContainer = el('div');
+
+      const insertBtn = btn(`Insert / Move Blank (${BLANK_TOKEN})`, 'button sm light', () => {
+        let raw = stemArea.value;
+        let start = stemArea.selectionStart ?? raw.length;
+        let end = stemArea.selectionEnd ?? raw.length;
+        const beforeRaw = raw.slice(0, start);
+        const afterRaw = raw.slice(end);
+        const strippedBefore = beforeRaw.replace(BLANK_RE, '');
+        const strippedAfter = afterRaw.replace(BLANK_RE, '');
+        const cleanBefore = strippedBefore.replace(/ {2,}$/, ' ');
+        const cleanAfter = strippedAfter.replace(/^ {2,}/, ' ');
+        const padLeft = cleanBefore && !/\s$/.test(cleanBefore) ? ' ' : '';
+        const padRight = cleanAfter && !/^[\s.,!?;:؟،]/.test(cleanAfter) ? ' ' : '';
+        const inserted = padLeft + BLANK_TOKEN + padRight;
+        stemArea.value = cleanBefore + inserted + cleanAfter;
+        draft.questionText = stemArea.value;
+        const caret = cleanBefore.length + inserted.length;
+        stemArea.focus();
+        stemArea.setSelectionRange(caret, caret);
+        updatePreview();
+        onUpdate();
+      });
+      stemTop.append(insertBtn);
+
+      const switchToArabicTypingOptions = (seedFromRaw = '') => {
+        const arabicDraft = (typeof activeEditor !== 'undefined' && activeEditor?.draftsByType)
+          ? (activeEditor.draftsByType['Fill in the Blanks::options'] || QUESTION_TYPES['Fill in the Blanks'].createDraft())
+          : draft;
+        arabicDraft.fibSelectMode = 'options';
+        arabicDraft.questionText = draft.questionText;
+        arabicDraft.acceptedAnswers = textValue(seedFromRaw).trim()
+          ? [textValue(seedFromRaw).trim()]
+          : [...(draft.acceptedAnswers || [])];
+        seedOptionsFromAccepted(arabicDraft);
+        if (typeof activeEditor !== 'undefined' && activeEditor) {
+          activeEditor.selectedType = 'Fill in the Blanks';
+          activeEditor.selectedVariant = 'options';
+          activeEditor.draft = arabicDraft;
+          activeEditor.draftsByType['Fill in the Blanks::options'] = arabicDraft;
+        }
+        clearEditorError();
+        renderTypeSelector();
+        renderEditorBody();
+      };
+
+      const renderAnswerSection = () => {
+        const useOptionsMode = draft.fibSelectMode === 'options';
+        ansContainer.replaceChildren();
+
+        if (useOptionsMode) {
+          seedOptionsFromAccepted(draft);
+          draft._hasPendingInput = () => false;
+          draft._flushPending = () => {};
+
+          const note = el('div', 'audio-criteria-box');
+          note.style.marginBottom = '10px';
+          const extraTyped = (draft.acceptedAnswers || []).map(a => textValue(a).trim()).filter(Boolean);
+          const extraLost = extraTyped.length > 1 ? extraTyped.slice(1) : [];
+          note.append(
+            el('strong', '', 'Fill in the Blanks (Arabic Typing) · Selectable Options'),
+            el('span', '', 'Learners select from 4 options (like MCQ) instead of typing Arabic. Options may contain Arabic, English, or both.')
+          );
+          if (extraLost.length) {
+            const warn = el('div', '');
+            warn.style.marginTop = '6px';
+            warn.style.color = 'var(--amber)';
+            warn.style.fontWeight = '600';
+            warn.textContent = `Heads up: Multiple typed answers (${extraTyped.join(', ')}) cannot all be marked correct in single-choice options mode; only "${extraTyped[0]}" is placed into Option A and extra synonyms (${extraLost.join(', ')}) are not saved in options mode. Switch back to "Fill in the Blanks (No Arabic)" to keep all synonyms.`;
+            note.append(warn);
+          }
+
+          const optsHead = el('div', 'stem-toolbar');
+          optsHead.append(el('label', '', 'Four selectable options (Arabic, English, or mixed — choose the 1 correct answer)'));
+          const optsWrap = el('div', 'mcq-editor-rows');
+          renderMcqOptionsEditor(optsWrap, draft, 'fibCorrectOption', onUpdate);
+
+          ansContainer.append(note, optsHead, optsWrap);
+          return;
+        }
+
+        // Typed Answer Mode (Fill in the Blanks — No Arabic):
+        // Learner types non-Arabic answer (Arabic answers are blocked cleanly with a 1-click switch).
+        const ansBlock = el('div');
+        const ansAddRow = el('div', 'fib-add-row');
+        const ansLabel = el('label', '', 'Accepted answers (No Arabic answers — any of these typed counts as correct)');
+        const ansInput = el('input');
+        ansInput.type = 'text';
+        ansInput.dir = 'auto';
+        ansInput.placeholder = 'Type a non-Arabic answer (e.g. tree, then add trees) and press Enter';
+        ansLabel.append(ansInput);
+
+        const chipsBox = el('div', 'fib-chips-box');
+        const sandboxRes = el('div', 'sandbox-result');
+        const sandboxInput = el('input');
+
+        const dedupeAnswers = list => {
+          const seen = new Set();
+          const out = [];
+          for (const item of list) {
+            const clean = textValue(item).trim();
+            if (!clean) continue;
+            const key = normalizeAnswerForMatch(clean);
+            if (!seen.has(key)) {
+              seen.add(key);
+              out.push(clean);
+            }
+          }
+          return out;
+        };
+
+        const renderChips = () => {
+          chipsBox.replaceChildren();
+          if (!draft.acceptedAnswers.length) {
+            chipsBox.append(el('span', 'fib-empty-hint', 'No accepted answers added yet. Add one or more valid non-Arabic answers above (e.g., tree | trees).'));
+            return;
+          }
+          draft.acceptedAnswers.forEach((ans, idx) => {
+            const chip = el('span', 'answer-chip');
+            chip.dir = 'auto';
+            const txt = el('span', '', ans);
+            const rem = el('button', '', '×');
+            rem.type = 'button';
+            rem.title = 'Remove ' + ans;
+            rem.setAttribute('aria-label', 'Remove accepted answer ' + ans);
+            rem.addEventListener('click', () => {
+              draft.acceptedAnswers.splice(idx, 1);
+              renderChips();
+              runSandbox();
+              onUpdate();
+            });
+            chip.append(txt, rem);
+            chipsBox.append(chip);
+          });
+        };
+
+        const addAnswer = () => {
+          const raw = ansInput.value.trim();
+          if (!raw) return;
+          const parts = raw.split('|').map(s => s.trim()).filter(Boolean);
+          if (parts.some(hasArabicText)) {
+            showEditorError({
+              message: 'Arabic answers are not allowed in "Fill in the Blanks (No Arabic)". Use "Fill in the Blanks (Arabic Typing)" for 4 selectable options.',
+              fixLabel: 'Switch to Arabic Typing (4 options)',
+              fix() {
+                const firstPart = parts[0] || raw;
+                ansInput.value = '';
+                switchToArabicTypingOptions(firstPart);
+              }
+            });
+            return;
+          }
+          draft.acceptedAnswers = dedupeAnswers([...draft.acceptedAnswers, ...parts]);
+          ansInput.value = '';
+          ansInput.focus();
+          renderChips();
+          runSandbox();
+          onUpdate();
+        };
+
+        draft._hasPendingInput = () => Boolean(ansInput.value.trim());
+        draft._flushPending = () => {
+          if (ansInput.value.trim()) {
+            const parts = ansInput.value.trim().split('|').map(s => s.trim()).filter(Boolean);
+            draft.acceptedAnswers = dedupeAnswers([...draft.acceptedAnswers, ...parts]);
+            ansInput.value = '';
+          }
+        };
+
+        ansInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addAnswer();
+          }
+        });
+        enforceNoArabicTyping(
+          ansInput,
+          () => showEditorError({
+            message: 'Arabic typing is blocked in "Fill in the Blanks (No Arabic)". Use "Fill in the Blanks (Arabic Typing)" for 4 selectable options.',
+            fixLabel: 'Switch to Arabic Typing (4 options)',
+            fix() {
+              ansInput.value = '';
+              switchToArabicTypingOptions();
+            }
+          }),
+          onUpdate
+        );
+
+        const addAnsBtn = btn('+ Add answer', 'button light', addAnswer);
+        ansAddRow.append(ansLabel, addAnsBtn);
+
+        const ruleNote = el('p', 'fib-empty-hint', 'No Arabic answers allowed here. Matching ignores uppercase/lowercase, punctuation, transliteration marks (Qurʾān → Quran), and honorifics (ﷺ), while keeping -5, 3.5, %, and #.');
+        ruleNote.style.margin = '4px 0 8px';
+
+        // Optional collapsible live student answer test sandbox
+        const sandboxDetails = el('details', 'sandbox-details');
+        sandboxDetails.style.marginTop = '8px';
+        sandboxDetails.append(el('summary', '', 'Quick test (optional — try typing a student answer)'));
+        const sandbox = el('div', 'sandbox-box');
+        const sandboxRow = el('div', 'sandbox-row');
+        sandboxInput.type = 'text';
+        sandboxInput.dir = 'auto';
+        sandboxInput.placeholder = 'Type a test answer (e.g., Tree., tree!, or trees) to check…';
+        function runSandbox() {
+          const val = sandboxInput.value.trim();
+          if (!val) { sandboxRes.textContent = ''; sandboxRes.className = 'sandbox-result'; return; }
+          if (!draft.acceptedAnswers.length) {
+            sandboxRes.textContent = 'Add at least one accepted answer above first.';
+            sandboxRes.className = 'sandbox-result no';
+            return;
+          }
+          const ok = checkFibAnswer(val, draft.acceptedAnswers);
+          sandboxRes.className = 'sandbox-result ' + (ok ? 'ok' : 'no');
+          sandboxRes.textContent = ok
+            ? `✓ Accepted ("${val}" → normalized pattern "${normalizeAnswerForMatch(val)}" matches)`
+            : `✕ Not in accepted answers list ("${normalizeAnswerForMatch(val)}")`;
+        }
+        enforceNoArabicTyping(
+          sandboxInput,
+          () => {
+            sandboxRes.className = 'sandbox-result no';
+            sandboxRes.textContent = 'Arabic typing is blocked for this question — type in English or numbers (no Arabic).';
+          },
+          runSandbox
+        );
+        sandboxInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            runSandbox();
+          }
+        });
+        const testClear = btn('Clear', 'button sm', () => { sandboxInput.value = ''; runSandbox(); });
+        sandboxRow.append(sandboxInput, testClear);
+        sandbox.append(sandboxRow, sandboxRes);
+        sandboxDetails.append(sandbox);
+
+        renderChips();
+        ansBlock.append(ansAddRow, chipsBox, ruleNote, sandboxDetails);
+        chipsBox.style.margin = '8px 0';
+        ansContainer.append(ansBlock);
+      };
+
+      stemArea.addEventListener('input', () => {
+        draft.questionText = stemArea.value;
+        updatePreview();
+        onUpdate();
+      });
+      updatePreview();
+      stemBlock.append(stemTop, stemArea, previewBox);
+      previewBox.style.marginTop = '7px';
+
+      renderAnswerSection();
+      mount.append(stemBlock, ansContainer);
+    },
+
+    validate(draft) {
+      const stem = textValue(draft.questionText).trim();
+      if (!stem) return { message: 'Please enter the question text.' };
+      const blanks = stem.match(BLANK_RE) || [];
+      if (blanks.length === 0) {
+        return {
+          message: `Please place 1 blank (${BLANK_TOKEN}) in the question text where the student will answer.`,
+          fixLabel: `Add ${BLANK_TOKEN} at end`,
+          fix(d) { d.questionText = d.questionText.trimEnd() + ' ' + BLANK_TOKEN; }
+        };
+      }
+      if (blanks.length > 1) {
+        return {
+          message: `Only 1 blank (${BLANK_TOKEN}) is allowed per Fill in the Blanks question (found ${blanks.length} blanks). Keep one blank or split into separate questions.`,
+          fixLabel: 'Keep 1st blank only',
+          fix(d) {
+            let count = 0;
+            d.questionText = textValue(d.questionText).replace(BLANK_RE, () => (++count === 1 ? BLANK_TOKEN : '')).replace(/\s{2,}/g, ' ').trim();
+          }
+        };
+      }
+      if (draft.fibSelectMode === 'options') {
+        seedOptionsFromAccepted(draft);
+        return validateMcqOptionSet(draft, 'Fill in the Blanks (Arabic Typing)');
+      }
+      if (!Array.isArray(draft.acceptedAnswers) || !draft.acceptedAnswers.length) {
+        return { message: 'Please add at least one accepted answer (you can add multiple valid answers like "tree" and "trees").' };
+      }
+      if (draft.acceptedAnswers.some(hasArabicText)) {
+        return {
+          message: 'Arabic answers are not allowed in "Fill in the Blanks (No Arabic)". Use "Fill in the Blanks (Arabic Typing)" for 4 selectable options.',
+          fixLabel: 'Switch to Arabic Typing (4 options)',
+          fix(d) {
+            const firstArabic = (d.acceptedAnswers || []).find(hasArabicText) || (d.acceptedAnswers || [])[0] || '';
+            const optsDraft = QUESTION_TYPES['Fill in the Blanks'].createDraft();
+            optsDraft.fibSelectMode = 'options';
+            optsDraft.questionText = d.questionText;
+            optsDraft.acceptedAnswers = [firstArabic];
+            seedOptionsFromAccepted(optsDraft);
+            d.acceptedAnswers = (d.acceptedAnswers || []).filter(a => !hasArabicText(a));
+            if (typeof activeEditor !== 'undefined' && activeEditor) {
+              activeEditor.selectedType = 'Fill in the Blanks';
+              activeEditor.selectedVariant = 'options';
+              activeEditor.draft = optsDraft;
+              activeEditor.draftsByType['Fill in the Blanks::options'] = optsDraft;
+            }
+          }
+        };
+      }
+      return null;
+    },
+
+    normalizeForSave(draft) {
+      const canonicalStem = draft.questionText.trim().replace(BLANK_RE, BLANK_TOKEN);
+      if (draft.fibSelectMode === 'options') {
+        const cleanOpts = [0, 1, 2, 3].map(i => textValue(draft.options?.[i]).trim());
+        const correctIdx = Number.isInteger(draft.correctIndex) ? draft.correctIndex : -1;
+        const correctText = correctIdx >= 0 && correctIdx < 4 ? cleanOpts[correctIdx] : '';
+        return {
+          type: 'Fill in the Blanks',
+          questionText: canonicalStem,
+          fibSelectMode: 'options',
+          options: cleanOpts,
+          correctIndex: correctIdx,
+          acceptedAnswers: correctText ? [correctText] : [],
+          caseSensitive: false
+        };
+      }
+      const seen = new Set();
+      const answers = [];
+      for (const a of (draft.acceptedAnswers || [])) {
+        const clean = textValue(a).trim();
+        if (!clean) continue;
+        const key = normalizeAnswerForMatch(clean);
+        if (!seen.has(key)) { seen.add(key); answers.push(clean); }
+      }
+      return {
+        type: 'Fill in the Blanks',
+        questionText: canonicalStem,
+        fibSelectMode: 'typed',
+        options: [],
+        correctIndex: -1,
+        acceptedAnswers: answers,
+        caseSensitive: false
+      };
+    },
+
+    renderCardBody(q) {
+      if (isArabicFib(q)) {
+        const wrap = el('div');
+        const headRow = el('div', 'fib-answers-row');
+        headRow.style.marginBottom = '6px';
+        headRow.append(el('span', 'tag meta-pill', 'Arabic · Select options like MCQ'));
+        wrap.append(headRow, renderMcqOptionsCard(q));
+        return wrap;
+      }
+      const row = el('div', 'fib-answers-row');
+      row.append(el('span', 'fib-label', 'Accepted answers:'));
+      (q.acceptedAnswers || []).forEach(ans => {
+        const chip = el('span', 'answer-chip', ans);
+        chip.dir = 'auto';
+        row.append(chip);
+      });
+      row.append(el('span', 'tag meta-pill', 'Ignores case & punctuation'));
+      return row;
+    },
+
+    summarizeText(q) {
+      if (isArabicFib(q)) {
+        const letters = ['A', 'B', 'C', 'D'];
+        const idx = q.correctIndex;
+        return idx >= 0 && idx < 4 ? `Select: ${letters[idx]}: ${q.options?.[idx] || ''}` : 'Select options (incomplete)';
+      }
+      return `Accepted: ${(q.acceptedAnswers || []).join(' | ')}`;
+    },
+
+    renderStudentPreview(container, q) {
+      container.replaceChildren();
+      const stem = el('p', 'q-stem');
+      stem.dir = 'auto';
+      stem.append(renderFormattedStem(q.questionText));
+      stem.style.marginBottom = '12px';
+      container.append(stem);
+
+      if (isArabicFib(q)) {
+        renderMcqPreviewChoices(container, q);
+        return;
+      }
+
+      const lbl = el('label', '', 'Type your answer for the blank:');
+      const inp = el('input');
+      inp.type = 'text';
+      inp.dir = 'auto';
+      inp.placeholder = 'Enter student answer (no Arabic; case & punctuation ignored)…';
+      lbl.append(inp);
+
+      const feedback = el('p', 'sandbox-result');
+      feedback.style.margin = '10px 0 0';
+
+      const blockMsg = 'Arabic typing is blocked for this question — please type in English or numbers (no Arabic).';
+      enforceNoArabicTyping(inp, () => {
+        feedback.className = 'sandbox-result no';
+        feedback.textContent = blockMsg;
+      }, () => {
+        feedback.textContent = '';
+        feedback.className = 'sandbox-result';
+      });
+
+      const check = () => {
+        const val = inp.value.trim();
+        if (!val) {
+          feedback.className = 'sandbox-result no';
+          feedback.textContent = 'Type an answer first.';
+          return;
+        }
+        if (hasArabicText(val)) {
+          inp.value = val.replace(ARABIC_STRIP_RE, '');
+          feedback.className = 'sandbox-result no';
+          feedback.textContent = blockMsg;
+          return;
+        }
+        const ok = checkFibAnswer(val, q.acceptedAnswers || []);
+        feedback.className = 'sandbox-result ' + (ok ? 'ok' : 'no');
+        feedback.textContent = ok
+          ? `✓ Correct! "${val}" matches the accepted answers.`
+          : `✕ Incorrect. Accepted answers: ${(q.acceptedAnswers || []).join(' | ')}`;
+      };
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+      const checkBtn = btn('Check Answer', 'button primary sm', check);
+      checkBtn.style.marginTop = '10px';
+      container.append(lbl, checkBtn, feedback);
+    },
+
+    toCsvFields(q) {
+      if (isArabicFib(q)) {
+        const letters = ['Option A', 'Option B', 'Option C', 'Option D'];
+        const correctIdx = Number.isInteger(q.correctIndex) ? q.correctIndex : -1;
+        const correctOpt = correctIdx >= 0 && correctIdx < 4 ? letters[correctIdx] : '';
+        const correctText = correctIdx >= 0 && correctIdx < 4 ? (q.options?.[correctIdx] || '') : '';
+        const hasArabicAns = (q.options || []).some(hasArabicText);
+        return {
+          questionText: q.questionText,
+          optionA: q.options?.[0] || '',
+          optionB: q.options?.[1] || '',
+          optionC: q.options?.[2] || '',
+          optionD: q.options?.[3] || '',
+          correctOption: correctOpt,
+          acceptedAnswers: encodeAcceptedAnswers(correctText ? [correctText] : (q.acceptedAnswers || [])),
+          extraData: !hasArabicAns && q.fibSelectMode === 'options' ? 'fib-mode:options' : ''
+        };
+      }
+      return {
+        questionText: q.questionText,
+        optionA: '',
+        optionB: '',
+        optionC: '',
+        optionD: '',
+        correctOption: '',
+        acceptedAnswers: encodeAcceptedAnswers(q.acceptedAnswers || []),
+        extraData: ''
+      };
+    },
+
+    fromCsvFields(obj) {
+      const options = [obj.optionA, obj.optionB, obj.optionC, obj.optionD].map(v => textValue(v).trim());
+      const hasAnyOpt = options.some(Boolean);
+      const rawAns = textValue(obj.acceptedAnswers).trim() || textValue(obj.correctOption).trim();
+      const answers = decodeAcceptedAnswers(rawAns);
+      const stem = textValue(obj.questionText).trim().replace(BLANK_RE, BLANK_TOKEN);
+      const explicitOptionsMode = textValue(obj.extraData).trim() === 'fib-mode:options';
+      const arabicOrOptions = explicitOptionsMode || hasAnyOpt || answers.some(hasArabicText);
+
+      if (arabicOrOptions) {
+        let correctIndex = parseMcqCorrectOption(obj.correctOption, options);
+        if (correctIndex === -1 && answers.length) {
+          correctIndex = options.findIndex(opt => opt && answers.some(a => titleKey(opt) === titleKey(a)));
+        }
+        if (!hasAnyOpt && answers.length) {
+          options[0] = answers[0];
+          correctIndex = 0;
+        }
+        return {
+          type: 'Fill in the Blanks',
+          questionText: stem,
+          fibSelectMode: 'options',
+          options,
+          correctIndex,
+          acceptedAnswers: correctIndex >= 0 && options[correctIndex] ? [options[correctIndex]] : answers,
+          caseSensitive: false
+        };
+      }
+
+      return {
+        type: 'Fill in the Blanks',
+        questionText: stem,
+        fibSelectMode: 'typed',
+        options: [],
+        correctIndex: -1,
+        acceptedAnswers: answers,
+        caseSensitive: false
+      };
+    }
+  },
+
+  'Audio Response': {
+    id: 'Audio Response',
+    label: 'Audio Response',
+    shortLabel: 'Audio Response',
+    subtitle: 'Audio answer · manual tutor verification',
+    badgeClass: 'type-audio',
+    enabled: true,
+
+    createDraft() {
+      return { type: 'Audio Response', questionText: '', tutorCriteria: '', maxDurationSec: '60' };
+    },
+
+    cloneData(q) {
+      return {
+        type: 'Audio Response',
+        questionText: textValue(q.questionText),
+        tutorCriteria: textValue(q.tutorCriteria),
+        maxDurationSec: textValue(q.maxDurationSec)
+      };
+    },
+
+    renderEditor(mount, draft, onUpdate) {
+      mount.replaceChildren();
+
+      const stemLabel = el('label', '', 'Question / audio prompt for the learner');
+      const stemArea = el('textarea');
+      stemArea.rows = 3;
+      stemArea.dir = 'auto';
+      stemArea.placeholder = 'Example: Recite Surah Al-Fatihah verses 1–3 clearly and record your voice.';
+      stemArea.value = draft.questionText;
+      stemArea.addEventListener('input', () => {
+        draft.questionText = stemArea.value;
+        onUpdate();
+      });
+      stemLabel.append(stemArea);
+
+      const criteriaLabel = el('label', '', 'Tutor verification criteria (used by tutors to verify the audio manually)');
+      const criteriaArea = el('textarea');
+      criteriaArea.rows = 3;
+      criteriaArea.dir = 'auto';
+      criteriaArea.placeholder = 'Example: Verify correct pronunciation (Makharij), Tajweed rules, and smooth recitation.';
+      criteriaArea.value = draft.tutorCriteria;
+      criteriaArea.addEventListener('input', () => {
+        draft.tutorCriteria = criteriaArea.value;
+        onUpdate();
+      });
+      criteriaLabel.append(criteriaArea);
+
+      const durLabel = el('label', '', 'Suggested max recording duration in seconds (optional)');
+      const durInput = el('input');
+      durInput.type = 'text';
+      durInput.inputMode = 'numeric';
+      durInput.placeholder = 'e.g., 60 (leave blank for no limit)';
+      durInput.value = textValue(draft.maxDurationSec);
+      durInput.addEventListener('input', () => {
+        draft.maxDurationSec = durInput.value;
+        onUpdate();
+      });
+      durLabel.append(durInput);
+
+      const note = el('div', 'audio-criteria-box');
+      note.append(
+        el('strong', '', 'Manual Tutor Verification'),
+        el('span', '', 'Learners answer this question by recording audio. Tutors or mentors review and verify the recording manually using the criteria above.')
+      );
+
+      mount.append(stemLabel, criteriaLabel, durLabel, note);
+    },
+
+    validate(draft) {
+      if (!textValue(draft.questionText).trim()) {
+        return { message: 'Please enter the question / audio prompt for the learner.' };
+      }
+      if (!textValue(draft.tutorCriteria).trim()) {
+        return { message: 'Please enter the tutor verification criteria so tutors know how to verify the learner\'s audio.' };
+      }
+      const dur = textValue(draft.maxDurationSec).trim();
+      if (dur && (!/^\d+$/.test(dur) || Number(dur) < 5 || Number(dur) > 600)) {
+        return { message: 'Max recording duration must be a whole number between 5 and 600 seconds (or leave blank).' };
+      }
+      return null;
+    },
+
+    normalizeForSave(draft) {
+      return {
+        type: 'Audio Response',
+        questionText: draft.questionText.trim(),
+        tutorCriteria: draft.tutorCriteria.trim(),
+        maxDurationSec: textValue(draft.maxDurationSec).trim()
+      };
+    },
+
+    renderCardBody(q) {
+      const wrap = el('div', 'audio-criteria-box');
+      const top = el('div', 'fib-answers-row');
+      top.append(el('span', 'tag type-audio', 'Audio submission · Verified manually by tutor'));
+      if (q.maxDurationSec) top.append(el('span', 'tag meta-pill', `Max ${q.maxDurationSec}s`));
+      const crit = el('div', '', `Tutor criteria: ${q.tutorCriteria || '—'}`);
+      crit.dir = 'auto';
+      wrap.append(top, crit);
+      return wrap;
+    },
+
+    summarizeText(q) {
+      return `Audio (Tutor verified): ${q.tutorCriteria || 'Manual check'}`;
+    },
+
+    renderStudentPreview(container, q) {
+      container.replaceChildren();
+      const stem = el('p', 'q-stem', q.questionText);
+      stem.dir = 'auto';
+      stem.style.marginBottom = '12px';
+
+      const sim = el('div', 'audio-sim-box');
+      const status = el('div', 'sandbox-result', 'Learner records an audio clip as their answer.');
+      const recBtn = btn('Simulate Audio Recording & Submit', 'button primary sm', () => {
+        status.className = 'sandbox-result ok';
+        status.textContent = '✓ Audio recording submitted — awaiting manual verification by tutor.';
+      });
+      sim.append(el('strong', '', 'Learner Audio Answer'), status, recBtn);
+      if (q.maxDurationSec) sim.append(el('small', '', `Suggested max duration: ${q.maxDurationSec} seconds`));
+
+      const critBox = el('div', 'audio-criteria-box');
+      critBox.style.marginTop = '10px';
+      critBox.append(el('strong', '', 'Tutor Verification Criteria (Manual Check)'), el('span', '', q.tutorCriteria || '—'));
+
+      container.append(stem, sim, critBox);
+    },
+
+    toCsvFields(q) {
+      const dur = textValue(q.maxDurationSec).trim();
+      const crit = textValue(q.tutorCriteria).trim();
+      // Keep Extra Type Data human-readable in Excel when safe, or JSON if pipe/newline is present
+      const extra = (!crit.includes('|') && !crit.includes('\n'))
+        ? `Tutor Criteria: ${crit}` + (dur ? ` | Max Duration (s): ${dur}` : '')
+        : JSON.stringify({ tutorCriteria: crit, maxDurationSec: dur });
+      return {
+        questionText: q.questionText,
+        optionA: '',
+        optionB: '',
+        optionC: '',
+        optionD: '',
+        correctOption: '',
+        acceptedAnswers: 'Manual tutor verification',
+        extraData: extra
+      };
+    },
+
+    fromCsvFields(obj) {
+      const rawExtra = textValue(obj.extraData).trim();
+      let tutorCriteria = '';
+      let maxDurationSec = '';
+      if (rawExtra.startsWith('{')) {
+        try {
+          const parsed = JSON.parse(rawExtra);
+          tutorCriteria = textValue(parsed.tutorCriteria).trim();
+          maxDurationSec = textValue(parsed.maxDurationSec).trim();
+        } catch { tutorCriteria = rawExtra; }
+      } else if (rawExtra) {
+        const parts = rawExtra.split('|').map(s => s.trim());
+        for (const p of parts) {
+          if (/^Tutor Criteria:/i.test(p)) tutorCriteria = p.replace(/^Tutor Criteria:\s*/i, '').trim();
+          else if (/^Max Duration/i.test(p)) maxDurationSec = p.replace(/^Max Duration[^:]*:\s*/i, '').trim();
+          else if (!tutorCriteria) tutorCriteria = p;
+        }
+      }
+      if (!tutorCriteria) {
+        const acc = textValue(obj.acceptedAnswers).trim();
+        tutorCriteria = (acc && acc.toLowerCase() !== 'manual tutor verification')
+          ? acc
+          : 'Verify learner audio recording manually.';
+      }
+      return {
+        type: 'Audio Response',
+        questionText: textValue(obj.questionText).trim(),
+        tutorCriteria,
+        maxDurationSec
+      };
+    }
+  }
+};
+
+const UNSUPPORTED_TYPE_HANDLER = {
+  id: '__unsupported__',
+  shortLabel: 'Unsupported Type',
+  badgeClass: 'type-unsupported',
+  enabled: false,
+  cloneData(q) {
+    return {
+      type: textValue(q.type) || 'Unsupported',
+      questionText: textValue(q.questionText),
+      rawCsv: q.rawCsv ? { ...q.rawCsv } : {}
+    };
+  },
+  validate(q) {
+    return { message: `Question type "${q.type}" is not editable in Phase 1 (supported types: MCQ, Fill in the Blanks, Audio Response).` };
+  },
+  renderCardBody(q) {
+    const box = el('div', 'audio-criteria-box');
+    box.style.background = '#fdf3f6';
+    box.style.borderColor = '#ecc6d3';
+    box.style.color = '#7c243d';
+    const raw = q.rawCsv || {};
+    const details = [
+      raw.options?.filter(Boolean).length ? `Options: ${raw.options.filter(Boolean).join(' | ')}` : '',
+      raw.correctOption ? `Correct Option: ${raw.correctOption}` : '',
+      raw.acceptedAnswers ? `Answers: ${raw.acceptedAnswers}` : '',
+      raw.extraData ? `Extra: ${raw.extraData}` : ''
+    ].filter(Boolean).join('  •  ');
+    box.append(
+      el('strong', '', `Preserved "${q.type}" row (not auto-converted)`),
+      el('span', '', details || 'Imported from CSV as a future/external question type.')
+    );
+    return box;
+  },
+  summarizeText(q) {
+    const raw = q.rawCsv || {};
+    return `Preserved (${q.type}): ${raw.acceptedAnswers || raw.correctOption || raw.extraData || 'Unsupported type'}`;
+  },
+  renderStudentPreview(container, q) {
+    container.replaceChildren();
+    const stem = el('p', 'q-stem', q.questionText);
+    stem.dir = 'auto';
+    stem.style.marginBottom = '10px';
+    const note = el('p', 'sandbox-result no', `Student preview is not available for "${q.type}" yet. Supported Phase 1 types are MCQ, Fill in the Blanks, and Audio Response.`);
+    container.append(stem, note);
+  },
+  toCsvFields(q) {
+    const raw = q.rawCsv || {};
+    return {
+      questionText: textValue(q.questionText),
+      optionA: textValue(raw.options?.[0]),
+      optionB: textValue(raw.options?.[1]),
+      optionC: textValue(raw.options?.[2]),
+      optionD: textValue(raw.options?.[3]),
+      correctOption: textValue(raw.correctOption),
+      acceptedAnswers: textValue(raw.acceptedAnswers),
+      extraData: textValue(raw.extraData)
+    };
+  }
+};
+
+function getHandler(type) {
+  return QUESTION_TYPES[type] || UNSUPPORTED_TYPE_HANDLER;
+}
+
+function validateQuestion(q) {
+  return getHandler(q.type).validate(q);
+}
+
+// Planned Phase 2 types displayed in the selector so teams see the extensible architecture
+const PLANNED_TYPES = [
+  { id: 'MSQ', label: 'MSQ (Multiple Select)', subtitle: 'Coming in Phase 2' },
+  { id: 'Match the Following', label: 'Match the Following', subtitle: 'Coming in Phase 2' }
+];
+
+// Shared comparison cleanup used for both typed FIB marking and workspace search.
+// Stored and displayed strings are never modified; MCQ option uniqueness checks remain strict.
+function normalizeComparableText(str) {
+  const preClean = textValue(str)
+    .normalize('NFD')
+    // Remove honorific ligatures/signs (ﷺ, ﷻ, ﷽, ؐ–ؔ, etc.)
+    .replace(/[\u0610-\u061A\uFDF0-\uFDFF]/g, ' ')
+    // Strip combining marks (Latin transliteration macrons/dots/accents & Arabic harakat/Quranic signs) + modifier letters (ʾ, ʿ, etc.) + tatweel
+    .replace(/[\u0300-\u036F\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u02B0-\u02FF]/g, '')
+    // Normalize Arabic orthographic letter variants (ٱ/أ/إ/آ -> ا, ى/ی/ئ -> ي, ؤ -> و, ة -> ه, ک -> ك)
+    .replace(/[\u0622\u0623\u0625\u0671\u0672\u0673\u0675]/g, '\u0627')
+    .replace(/[\u0649\u06CC\u0626]/g, '\u064A')
+    .replace(/\u0624/g, '\u0648')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/\u06A9/g, '\u0643')
+    .normalize('NFC')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLocaleLowerCase();
+  if (!preClean) return '';
+
+  // Keep a minus sign ONLY when starting a numeric token ("-5", "–5", "-3.5", "(-5)", "“-5”"), normalizing dashes to '-'.
+  // Word/range hyphens ("well-known", "COVID-19", "1–5", "1-5", "tree—") become spaces.
+  const MINUS_MARK = '\uE000';
+  const withMinusProtected = preClean.replace(/(^|[\s([{"'‘’ʼ‛“”„‟«»‹›「」『』=<>+/*,])[-–—−](?=\d)/g, `$1${MINUS_MARK}`);
+  const stripped = withMinusProtected
+    .replace(/['’ʼ`‛‘]/g, '')
+    .replace(/[-‐‑‒–—―−]/g, ' ')
+    .replace(/\.(?!\d)/g, ' ')
+    .replace(/[\u06D4\u3002\uFF0E\uFF61]/g, ' ')
+    .replace(/(?<!\d),|,(?!\d)/g, ' ')
+    .replace(/[،、，!¡?¿;؛:()[\]{}…"“”„‟«»‹›「」『』‽]+/g, ' ')
+    .replaceAll(MINUS_MARK, '-')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return stripped || preClean;
+}
+
+const normalizeAnswerForMatch = normalizeComparableText;
+
+function matchesNormalizedQuery(parts, query) {
+  const needle = normalizeComparableText(query);
+  if (!needle) return true;
+  return parts.map(p => normalizeComparableText(p)).filter(Boolean).join(' ').includes(needle);
+}
+
+function checkFibAnswer(studentInput, acceptedList) {
+  const clean = normalizeAnswerForMatch(studentInput);
+  if (!clean) return false;
+  return acceptedList.some(ans => normalizeAnswerForMatch(ans) === clean);
+}
+
+function renderFormattedStem(text) {
+  const frag = document.createDocumentFragment();
+  const str = textValue(text);
+  const re = new RegExp(BLANK_RE.source, 'gu');
+  let last = 0, match;
+  while ((match = re.exec(str)) !== null) {
+    if (match.index > last) frag.append(document.createTextNode(str.slice(last, match.index)));
+    frag.append(el('span', 'blank-slot', '_____'));
+    last = re.lastIndex;
+  }
+  if (last < str.length) frag.append(document.createTextNode(str.slice(last)));
+  return frag;
+}
+
+// =============================================================================
+// 3. WORKSPACE STATE, UNDO & INDEXEDDB + LOCALSTORAGE PERSISTENCE
+// =============================================================================
+const state = {
+  topics: [],        // Array of topic objects loaded from Cluster Map CSV
+  questions: [],     // Array of question objects ({ id, subKey, type, ... , fallbackTopic })
+  sourceName: '',    // Name of the uploaded Cluster Map CSV
+  nextQSeq: 1,
+  view: 'tree',      // 'tree' | 'table'
+  page: 0,
+  openNodes: {},     // Track open <details> keys in cluster tree
+  filters: { search: '', program: '', grade: '', cluster: '', type: '', coverage: '' }
+};
+
+function getTabWriterId() {
+  const fresh = uid('tab');
+  try {
+    const existing = sessionStorage.getItem(SS_WRITER_KEY);
+    if (existing) return existing;
+    sessionStorage.setItem(SS_WRITER_KEY, fresh);
+  } catch {}
+  return fresh;
+}
+
+const undoStack = [];
+let db = null;
+let storageRevision = 0;
+let writesPending = 0;
+const tabWriterId = getTabWriterId();
+
+function snapshotState() {
+  return JSON.stringify({
+    topics: state.topics,
+    questions: state.questions,
+    sourceName: state.sourceName,
+    nextQSeq: state.nextQSeq
+  });
+}
+
+function pushUndo() {
+  undoStack.push(snapshotState());
+  if (undoStack.length > 30) undoStack.shift();
+  byId('undoBtn').disabled = !undoStack.length;
+}
+
+function applyUndo() {
+  if (!undoStack.length) return;
+  const prev = JSON.parse(undoStack.pop());
+  state.topics = assignHierarchyNumbers(prev.topics || []);
+  state.questions = syncQuestionLinks(prev.questions || [], state.topics);
+  state.sourceName = prev.sourceName || '';
+  state.nextQSeq = nextSeqFromQuestions(state.questions, prev.nextQSeq || 1);
+  byId('undoBtn').disabled = !undoStack.length;
+  scheduleSave();
+  renderAll();
+  announce('Undid the last change.');
+}
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(DB_STORE)) req.result.createObjectStore(DB_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+let saveQueue = Promise.resolve();
+
+async function readSavedWorkspace() {
+  let idbVal = null;
+  if (db) {
+    try {
+      idbVal = await new Promise((resolve, reject) => {
+        const req = db.transaction(DB_STORE, 'readonly').objectStore(DB_STORE).get('active');
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    } catch { idbVal = null; }
+  }
+  let lsVal = null;
+  try {
+    const raw = localStorage.getItem(LS_BACKUP_KEY);
+    lsVal = raw ? JSON.parse(raw) : null;
+  } catch { lsVal = null; }
+
+  if (idbVal && lsVal) {
+    return (lsVal.revision || 0) > (idbVal.revision || 0) ? lsVal : idbVal;
+  }
+  return idbVal || lsVal;
+}
+
+async function syncIdbIfBehind(lsRecord) {
+  if (!db || !lsRecord || lsRecord.writerId !== tabWriterId) return;
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(DB_STORE, 'readwrite');
+      const store = tx.objectStore(DB_STORE);
+      const req = store.get('active');
+      req.onsuccess = () => {
+        const existing = req.result;
+        if (!existing || (lsRecord.revision || 0) > (existing.revision || 0)) {
+          store.put(lsRecord, 'active');
+        }
+      };
+      tx.oncomplete = () => resolve();
+      tx.onabort = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch {}
+}
+
+function readViewPrefs() {
+  try {
+    const raw = sessionStorage.getItem(SS_VIEW_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+
+function rememberView() {
+  const scrollBox = byId('tableScroll');
+  const snapshot = {
+    view: state.view,
+    page: state.page,
+    filters: { ...state.filters },
+    scrollY: window.scrollY || 0,
+    tableTop: scrollBox ? scrollBox.scrollTop : 0,
+    tableLeft: scrollBox ? scrollBox.scrollLeft : 0
+  };
+  try { sessionStorage.setItem(SS_VIEW_KEY, JSON.stringify(snapshot)); } catch {}
+}
+
+function restoreViewPrefs(snapshot) {
+  if (!snapshot || typeof snapshot !== 'object') return;
+  if (snapshot.view === 'tree' || snapshot.view === 'table') {
+    state.view = snapshot.view;
+  }
+  state.page = Number.isInteger(snapshot.page) && snapshot.page >= 0 ? snapshot.page : 0;
+  if (snapshot.filters && typeof snapshot.filters === 'object') {
+    for (const k of ['search', 'program', 'grade', 'cluster', 'type', 'coverage']) {
+      if (typeof snapshot.filters[k] === 'string') state.filters[k] = snapshot.filters[k];
+    }
+  }
+  byId('searchInput').value = state.filters.search;
+  byId('typeFilter').value = state.filters.type;
+  byId('coverageFilter').value = state.filters.coverage;
+}
+
+function finishWorkspaceStart(viewSnapshot = null) {
+  document.documentElement.classList.remove('restoring-workspace');
+  if (viewSnapshot) {
+    const scrollBox = byId('tableScroll');
+    if (scrollBox) {
+      scrollBox.scrollTop = viewSnapshot.tableTop || 0;
+      scrollBox.scrollLeft = viewSnapshot.tableLeft || 0;
+    }
+    if (Number.isFinite(viewSnapshot.scrollY) && viewSnapshot.scrollY > 0) {
+      window.scrollTo(0, viewSnapshot.scrollY);
+    }
+  }
+  rememberView();
+}
+
+function saveOpenNodesPrefs() {
+  try { localStorage.setItem(LS_OPEN_NODES_KEY, JSON.stringify(state.openNodes)); } catch {}
+}
+
+function readOpenNodesPrefs() {
+  try {
+    const raw = localStorage.getItem(LS_OPEN_NODES_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+
+async function loadLatestFromStorage() {
+  const saved = await readSavedWorkspace();
+  if (!saved) return;
+  storageRevision = saved.revision || 0;
+  state.topics = assignHierarchyNumbers(Array.isArray(saved.topics) ? saved.topics : []);
+  state.questions = syncQuestionLinks(Array.isArray(saved.questions) ? saved.questions : [], state.topics);
+  state.sourceName = textValue(saved.sourceName);
+  state.nextQSeq = nextSeqFromQuestions(state.questions, saved.nextQSeq || 1);
+  undoStack.length = 0;
+  if (Array.isArray(saved.undoStack)) undoStack.push(...saved.undoStack);
+  byId('undoBtn').disabled = !undoStack.length;
+  renderAll();
+  announce('Loaded the latest saved workspace from the other tab.', 'success');
+}
+
+function showTabConflictNotice(customMessage = null) {
+  const msg = customMessage || 'Another tab saved newer changes, so your latest change is not saved yet.';
+  announce(msg, 'error', [
+    { label: 'Download my copy as CSV', keepNotice: true, run: downloadConflictBackupCsv },
+    { label: 'Discard mine & load other tab', run: loadLatestFromStorage }
+  ]);
+}
+
+function downloadConflictBackupCsv() {
+  const rows = buildExportRows();
+  if (!rows.length) {
+    showTabConflictNotice('There are no topics or questions in this tab to export. Click "Discard mine & load other tab" to load the newer version.');
+    return;
+  }
+  const baseName = (state.sourceName || 'Curriculum_Question_Map')
+    .replace(/\.[^.]+$/, '')
+    .replace(/(?:_Questions_Mapped|_Questions)+$/i, '')
+    .replace(/[<>:"/\\|?*\x00-\x1f]/g, '_') || 'Curriculum_Question_Map';
+  const filename = baseName + '_Local_Copy.csv';
+  downloadCsv(csvWithHeaders(EXPORT_COLUMNS, rows), filename);
+  showTabConflictNotice(`Downloaded ${filename} (${state.questions.length} question(s)). Click "Discard mine & load other tab" to load the newer version, then use "Compile / Import Question CSV(s)…" if you need items from your backup.`);
+}
+
+async function persistWorkspaceNow() {
+  const nextRevision = storageRevision + 1;
+  const payload = {
+    revision: nextRevision,
+    writerId: tabWriterId,
+    topics: state.topics,
+    questions: state.questions,
+    sourceName: state.sourceName,
+    nextQSeq: state.nextQSeq,
+    undoStack: undoStack.slice(-15),
+    savedAt: new Date().toISOString()
+  };
+
+  let conflict = false;
+  let saved = false;
+
+  if (db) {
+    try {
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        const store = tx.objectStore(DB_STORE);
+        const getReq = store.get('active');
+        getReq.onsuccess = () => {
+          const existing = getReq.result;
+          if (existing && (existing.revision || 0) !== storageRevision && existing.writerId !== tabWriterId) {
+            conflict = true;
+            tx.abort();
+            return;
+          }
+          store.put(payload, 'active');
+        };
+        tx.oncomplete = () => resolve();
+        tx.onabort = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      if (!conflict) {
+        storageRevision = nextRevision;
+        saved = true;
+      }
+    } catch { /* fallback below */ }
+  }
+
+  if (!conflict && !db) {
+    try {
+      const existingRaw = localStorage.getItem(LS_BACKUP_KEY);
+      const existing = existingRaw ? JSON.parse(existingRaw) : null;
+      if (existing && (existing.revision || 0) !== storageRevision && existing.writerId !== tabWriterId) {
+        conflict = true;
+      }
+    } catch {}
+  }
+
+  if (conflict) {
+    writesPending = Math.max(0, writesPending - 1);
+    byId('saveStatus').textContent = 'Save paused — newer changes in another tab';
+    showTabConflictNotice();
+    return;
+  }
+
+  try {
+    storageRevision = nextRevision;
+    localStorage.setItem(LS_BACKUP_KEY, JSON.stringify(payload));
+    saved = true;
+  } catch {}
+
+  writesPending = Math.max(0, writesPending - 1);
+  byId('saveStatus').textContent = saved ? 'Saved in this browser' : 'Could not save locally';
+}
+
+function scheduleSave() {
+  writesPending++;
+  byId('saveStatus').textContent = 'Saving…';
+  // Write localStorage synchronously so immediate reload never loses edits
+  try {
+    const existingRaw = localStorage.getItem(LS_BACKUP_KEY);
+    const existing = existingRaw ? JSON.parse(existingRaw) : null;
+    if (!existing || (existing.revision || 0) === storageRevision || existing.writerId === tabWriterId) {
+      const syncPayload = {
+        revision: storageRevision + 1,
+        writerId: tabWriterId,
+        topics: state.topics,
+        questions: state.questions,
+        sourceName: state.sourceName,
+        nextQSeq: state.nextQSeq,
+        undoStack: undoStack.slice(-15),
+        savedAt: new Date().toISOString()
+      };
+      localStorage.setItem(LS_BACKUP_KEY, JSON.stringify(syncPayload));
+    }
+  } catch {}
+  saveQueue = saveQueue.then(() => persistWorkspaceNow());
+}
+
+const plainSignedNum = /^[+-](?:\d+(?:\.\d+)?|\d{1,3}(?:,\d{3})+(?:\.\d+)?)$/;
+const safeDashText = /^-\s+[\p{L}\s.,;:'"?!]+$/u;
+const needsFormulaGuard = raw => {
+  const s = raw.replace(/^'+/, '');
+  if (/^[=@\t\r]/.test(s)) return true;
+  if (!/^[+-]/.test(s)) return false;
+  return !plainSignedNum.test(s) && !safeDashText.test(s);
+};
+const neutralizeCell = value => needsFormulaGuard(value) ? "'" + value : value;
+const restoreCell = value => value.startsWith("'") && needsFormulaGuard(value.slice(1)) ? value.slice(1) : value;
+
+function decodeBuffer(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let encoding = 'utf-8';
+  if (bytes[0] === 255 && bytes[1] === 254) encoding = 'utf-16le';
+  else if (bytes[0] === 254 && bytes[1] === 255) encoding = 'utf-16be';
+  try { return new TextDecoder(encoding, { fatal: true }).decode(bytes); }
+  catch {
+    if (encoding === 'utf-8') {
+      try { return new TextDecoder('windows-1252').decode(bytes); } catch {}
+    }
+    throw new Error('This file could not be decoded. Save it as CSV UTF-8 and try again.');
+  }
+}
+
+function parseDelimited(text, delimiter) {
+  const result = [];
+  let row = [], field = '', mode = 'start', touched = false, record = 1, line = 1, startLine = 1, quoteLine = 1;
+  const invalid = (message, at = startLine) => {
+    throw new Error((record === 1 ? 'The header row' : 'Line ' + at) + ' ' + message + '.');
+  };
+  const finishField = () => { row.push(field); field = ''; mode = 'start'; };
+  const finishRecord = () => {
+    finishField();
+    if (touched && (row.length > 1 || row[0].trim())) result.push(row);
+    row = [];
+    touched = false;
+    record++;
+    startLine = line;
+  };
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (mode === 'quoted') {
+      if (ch !== '"') { field += ch; if (ch === '\n' || (ch === '\r' && text[i + 1] !== '\n')) line++; }
+      else if (text[i + 1] === '"') { field += '"'; i++; }
+      else mode = 'closed';
+      continue;
+    }
+    if (ch === delimiter) { touched = true; finishField(); continue; }
+    if (ch === '\r' || ch === '\n') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      line++;
+      finishRecord();
+      continue;
+    }
+    touched = true;
+    if (mode === 'closed') {
+      // Excel-tolerant fallback: treat stray character after closing quote as literal text
+      field += ch;
+      continue;
+    }
+    if (ch === '"' && mode === 'start') {
+      mode = 'quoted';
+      quoteLine = line;
+    } else {
+      field += ch;
+      mode = 'plain';
+    }
+  }
+  if (mode === 'quoted') invalid('has an unclosed quote', quoteLine);
+  if (touched) finishRecord();
+  return result;
+}
+
+function parseCsvText(rawText) {
+  const cleaned = rawText.replace(/^\uFEFF/, '');
+  const firstLine = cleaned.split(/\r?\n/, 1)[0] || '';
+  const commaCount = (firstLine.match(/,/g) || []).length;
+  const tabCount = (firstLine.match(/\t/g) || []).length;
+  const delimiter = tabCount > commaCount ? '\t' : ',';
+  const rows = parseDelimited(cleaned, delimiter);
+  if (!rows.length) throw new Error('The CSV file is empty.');
+  const headers = rows[0].map(h => restoreCell(textValue(h)).trim());
+  const records = rows.slice(1).map(r => r.map(c => restoreCell(textValue(c))));
+  return { headers, records };
+}
+
+function buildColumnFinder(headers) {
+  const normalized = headers.map(normHeader);
+  return (...names) => {
+    for (const name of names) {
+      const idx = normalized.indexOf(normHeader(name));
+      if (idx !== -1) return idx;
+    }
+    return -1;
+  };
+}
+
+function csvWithHeaders(headers, rows) {
+  const quote = raw => {
+    const val = neutralizeCell(textValue(raw));
+    return /[",\r\n]/.test(val) ? '"' + val.replaceAll('"', '""') + '"' : val;
+  };
+  return '\uFEFF' + [headers, ...rows].map(row => row.map(quote).join(',')).join('\r\n') + '\r\n';
+}
+
+function downloadCsv(csvString, filename) {
+  const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = el('a');
+  a.href = url;
+  a.download = filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+
+// =============================================================================
+// 5. CLUSTER MAP & QUESTION CSV IMPORT LOGIC
+// =============================================================================
+function extractTopicsFromCsv(headers, records) {
+  const find = buildColumnFinder(headers);
+  const idxTopic = find('Topic or lesson', 'Lesson', 'Topic', 'Title', 'Lesson name', 'Topic name');
+  const idxMajor = find('Major cluster', 'Main cluster', 'Cluster');
+  const idxSub = find('Subcluster', 'Sub cluster');
+  const idxTree = find('Tree number', 'Tree no.', 'Tree no');
+  const idxClusterPri = find('Cluster priority');
+  const idxSubPri = find('Subcluster priority');
+  const idxExplicitSeq = find('Lesson sequence');
+  const idxRawOrder = find('Order no.', 'Order', 'Order number');
+  const idxProgram = find('Program', 'Programme');
+  const idxGrade = find('Grade', 'Grade level');
+  const idxAge = find('Age group', 'Age');
+  const idxNode = find('Node ID', 'LMS Node ID', 'ID', 'Record ID');
+  const idxLesson = find('Lesson ID', 'LMS Lesson ID');
+  const idxRecordType = find('Record type', 'Type');
+  const idxCourse = find('Course', 'Course name');
+  const idxSubject = find('Subject / parent group', 'Subject', 'Parent group');
+
+  if (idxTopic === -1 && idxMajor === -1) {
+    throw new Error('Could not find Cluster Map columns (expected "Topic or lesson" / "Lesson" and "Major cluster" / "Subcluster").');
+  }
+
+  const topics = [];
+  const seenKeys = new Set();
+
+  for (const row of records) {
+    const val = idx => idx >= 0 ? textValue(row[idx]).trim() : '';
+    const recordType = val(idxRecordType);
+    const topicTitle = val(idxTopic);
+    // Skip empty Curriculum tree branch marker rows exported by Cluster Mapper
+    if (!topicTitle && recordType === 'Curriculum tree branch') continue;
+    // Never create fake topics from unlinked question rows
+    if (!topicTitle) continue;
+
+    const treeVal = val(idxTree);
+    const treeMatch = /^([1-9]\d*)\.([1-9]\d*)\.([1-9]\d*)$/.exec(treeVal);
+    const explicitSeq = val(idxExplicitSeq);
+    const rawOrder = val(idxRawOrder);
+
+    const topicObj = {
+      uid: uid('top'),
+      topic: topicTitle || 'Untitled topic',
+      majorCluster: val(idxMajor),
+      clusterPriority: val(idxClusterPri) || (treeMatch ? treeMatch[1] : ''),
+      subcluster: val(idxSub),
+      subclusterPriority: val(idxSubPri) || (treeMatch ? treeMatch[2] : ''),
+      lessonSequence: explicitSeq || (!treeMatch ? rawOrder : ''),
+      _treeSeq: treeMatch ? Number(treeMatch[3]) : Infinity,
+      _fromTreeNumber: Boolean(treeMatch),
+      program: val(idxProgram),
+      grade: val(idxGrade),
+      ageGroup: val(idxAge),
+      nodeId: cleanIdList(val(idxNode)),
+      lessonId: cleanIdList(val(idxLesson)),
+      course: val(idxCourse),
+      subjectGroup: val(idxSubject),
+      recordType,
+      _hasMajorCol: idxMajor !== -1,
+      _hasSubCol: idxSub !== -1
+    };
+
+    // Deduplicate identical topic entries (e.g., when importing a Question Map CSV with multiple questions per topic)
+    const dedupKey = [
+      titleKey(topicObj.majorCluster),
+      titleKey(topicObj.subcluster),
+      titleKey(topicObj.topic),
+      titleKey(topicObj.program),
+      titleKey(topicObj.grade),
+      topicObj.nodeId,
+      topicObj.lessonId
+    ].join('||');
+    if (seenKeys.has(dedupKey)) continue;
+    seenKeys.add(dedupKey);
+    topics.push(topicObj);
+  }
+
+  if (!topics.length) {
+    throw new Error('No topics or lessons were found in this CSV file.');
+  }
+  return assignHierarchyNumbers(topics);
+}
+
+function numPri(v) {
+  const s = textValue(v).trim();
+  if (!s) return Infinity;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : Infinity;
+}
+
+function assignHierarchyNumbers(topics) {
+  const majorGroups = new Map();
+  let order = 0;
+  for (const t of topics) {
+    const mKey = titleKey(t.majorCluster) || '__none__';
+    if (!majorGroups.has(mKey)) {
+      majorGroups.set(mKey, { key: mKey, name: t.majorCluster, order: order++, minPri: Infinity, subs: new Map() });
+    }
+    const g = majorGroups.get(mKey);
+    const mp = numPri(t.clusterPriority);
+    if (mp < g.minPri) g.minPri = mp;
+
+    const sKey = titleKey(t.subcluster) || '__none__';
+    if (!g.subs.has(sKey)) {
+      g.subs.set(sKey, { key: sKey, name: t.subcluster, order: order++, minPri: Infinity, items: [] });
+    }
+    const s = g.subs.get(sKey);
+    const sp = numPri(t.subclusterPriority);
+    if (sp < s.minPri) s.minPri = sp;
+    const seq = numPri(t.lessonSequence);
+    const effectiveSeq = Number.isFinite(t._treeSeq) ? t._treeSeq : seq;
+    s.items.push({ topic: t, seq: effectiveSeq, order: order++ });
+  }
+
+  const sortedMajors = [...majorGroups.values()].sort((a, b) => (a.minPri - b.minPri) || (a.order - b.order));
+  const orderedTopics = [];
+
+  sortedMajors.forEach((group, m0) => {
+    const mNum = String(m0 + 1);
+    const sortedSubs = [...group.subs.values()].sort((a, b) => (a.minPri - b.minPri) || (a.order - b.order));
+    sortedSubs.forEach((sub, s0) => {
+      const sNum = `${mNum}.${s0 + 1}`;
+      const sortedItems = sub.items.sort((a, b) => (a.seq - b.seq) || (a.order - b.order));
+      sortedItems.forEach(({ topic: item }, l0) => {
+        item._majorNumber = mNum;
+        item._subNumber = sNum;
+        item._topicNumber = `${sNum}.${l0 + 1}`;
+        orderedTopics.push(item);
+      });
+    });
+  });
+
+  // Replace array contents in sorted order so state.topics reflects priority sorting everywhere
+  topics.splice(0, topics.length, ...orderedTopics);
+  return topics;
+}
+
+function findExactTopicMatch(topics, ref) {
+  const refLesson = cleanIdList(ref.lessonId);
+  const refNode = cleanIdList(ref.nodeId);
+  const refTopic = titleKey(ref.topic);
+  const refSub = titleKey(ref.subcluster);
+  const refMajor = titleKey(ref.majorCluster);
+  const refProg = titleKey(ref.program);
+  const refGrade = titleKey(ref.grade);
+
+  const gradeOk = t => !refGrade || !titleKey(t.grade) || titleKey(t.grade) === refGrade;
+  const progOk = t => !refProg || !titleKey(t.program) || titleKey(t.program) === refProg;
+  const exactMajor = t => titleKey(t.majorCluster) === refMajor;
+  const exactSub = t => titleKey(t.subcluster) === refSub;
+  const nodeCompat = t => !refNode || !t.nodeId || t.nodeId === refNode;
+  const lessonCompat = t => !refLesson || !t.lessonId || t.lessonId === refLesson;
+
+  if (refLesson) {
+    const byLesson = topics.filter(t => t.lessonId === refLesson && gradeOk(t) && exactMajor(t) && exactSub(t));
+    if (byLesson.length === 1) return byLesson[0];
+    if (byLesson.length > 1) {
+      const tighter = byLesson.find(t => titleKey(t.topic) === refTopic && progOk(t));
+      if (tighter) return tighter;
+      return byLesson[0];
+    }
+  }
+  if (refNode && refTopic) {
+    const byNode = topics.filter(t =>
+      t.nodeId === refNode &&
+      titleKey(t.topic) === refTopic &&
+      gradeOk(t) &&
+      progOk(t) &&
+      exactMajor(t) &&
+      exactSub(t)
+    );
+    if (byNode.length === 1) return byNode[0];
+  }
+  if (refTopic) {
+    const byPath = topics.filter(t =>
+      titleKey(t.topic) === refTopic &&
+      gradeOk(t) &&
+      progOk(t) &&
+      exactMajor(t) &&
+      exactSub(t) &&
+      nodeCompat(t) &&
+      lessonCompat(t)
+    );
+    if (byPath.length === 1) return byPath[0];
+  }
+  return null;
+}
+
+function findMatchingTopic(topics, ref, { allowIdAcrossRename = false, targetMissingMajor = false, targetMissingSub = false } = {}) {
+  const exact = findExactTopicMatch(topics, ref);
+  if (exact) return exact;
+
+  const refLesson = cleanIdList(ref.lessonId);
+  const refNode = cleanIdList(ref.nodeId);
+  const refTopic = titleKey(ref.topic);
+  const refSub = titleKey(ref.subcluster);
+  const refMajor = titleKey(ref.majorCluster);
+  const refProg = titleKey(ref.program);
+  const refGrade = titleKey(ref.grade);
+
+  const gradeOk = t => !refGrade || !titleKey(t.grade) || titleKey(t.grade) === refGrade;
+  const progOk = t => !refProg || !titleKey(t.program) || titleKey(t.program) === refProg;
+  const exactMajor = t => titleKey(t.majorCluster) === refMajor;
+  const exactSub = t => titleKey(t.subcluster) === refSub;
+  // Empty cells on ref mean "unknown" when falling back in Step 2; on Cluster Map re-upload
+  // without a Subcluster/Major column, the target map's missing column also acts as "unknown".
+  const compatMajor = t => !refMajor || (targetMissingMajor && !titleKey(t.majorCluster)) || exactMajor(t);
+  const compatSub = t => !refSub || (targetMissingSub && !titleKey(t.subcluster)) || exactSub(t);
+  const nodeCompat = t => !refNode || !t.nodeId || t.nodeId === refNode;
+  const lessonCompat = t => !refLesson || !t.lessonId || t.lessonId === refLesson;
+
+  // Step 2: Unknown/empty cluster/subcluster fallback (including unique Node ID / Lesson ID)
+  if (refLesson) {
+    const byLessonCompat = topics.filter(t => t.lessonId === refLesson && gradeOk(t) && compatMajor(t) && compatSub(t));
+    if (byLessonCompat.length === 1) return byLessonCompat[0];
+    if (allowIdAcrossRename && refTopic) {
+      const byUniqueLessonRename = topics.filter(t => t.lessonId === refLesson && titleKey(t.topic) === refTopic && gradeOk(t) && progOk(t));
+      if (byUniqueLessonRename.length === 1) return byUniqueLessonRename[0];
+    }
+  }
+  if (refNode && refTopic) {
+    const byNodeCompat = topics.filter(t =>
+      t.nodeId === refNode &&
+      titleKey(t.topic) === refTopic &&
+      gradeOk(t) &&
+      progOk(t) &&
+      compatMajor(t) &&
+      compatSub(t)
+    );
+    if (byNodeCompat.length === 1) return byNodeCompat[0];
+    if (allowIdAcrossRename) {
+      const byUniqueNodeRename = topics.filter(t =>
+        t.nodeId === refNode &&
+        titleKey(t.topic) === refTopic &&
+        gradeOk(t) &&
+        progOk(t)
+      );
+      if (byUniqueNodeRename.length === 1) return byUniqueNodeRename[0];
+    }
+  }
+  if (!refTopic) return null;
+
+  const fallbackCandidates = topics.filter(t =>
+    titleKey(t.topic) === refTopic &&
+    gradeOk(t) &&
+    progOk(t) &&
+    compatMajor(t) &&
+    compatSub(t) &&
+    nodeCompat(t) &&
+    lessonCompat(t)
+  );
+  return fallbackCandidates.length === 1 ? fallbackCandidates[0] : null;
+}
+
+function parseQuestionsFromCsv(headers, records) {
+  const find = buildColumnFinder(headers);
+  const idxQId = find('Question ID', 'QID');
+  const idxQOrder = find('Question Order', 'Q Order', 'Order');
+  const idxQType = find('Question Type', 'Type');
+  const idxQText = find('Question Text', 'Question', 'Prompt', 'Stem');
+  const idxA = find('Option A', 'Choice A', 'A');
+  const idxB = find('Option B', 'Choice B', 'B');
+  const idxC = find('Option C', 'Choice C', 'C');
+  const idxD = find('Option D', 'Choice D', 'D');
+  const idxCorrect = find('Correct Option', 'Correct Choice', 'Correct');
+  const idxAccepted = find('Accepted Answers', 'Correct Answer', 'Correct Answers', 'Answer', 'Answers');
+  const idxCase = find('Case Sensitive');
+  const idxExtra = find('Extra Type Data', 'Extra Data', 'Tutor Criteria');
+
+  // Optional topic metadata columns
+  const idxTopic = find('Topic or lesson', 'Lesson', 'Topic', 'Title');
+  const idxMajor = find('Major cluster', 'Main cluster', 'Cluster');
+  const idxSub = find('Subcluster', 'Sub cluster');
+  const idxProgram = find('Program', 'Programme');
+  const idxGrade = find('Grade', 'Grade level');
+  const idxAge = find('Age group', 'Age');
+  const idxNode = find('Node ID', 'LMS Node ID', 'ID');
+  const idxLesson = find('Lesson ID', 'LMS Lesson ID');
+  const idxTree = find('Tree number', 'Tree no.', 'Tree no');
+  const idxCovered = find('Covered Topics');
+
+  if (idxQText === -1) {
+    return [];
+  }
+
+  const parsed = [];
+  records.forEach((row, fileRowIdx) => {
+    const val = idx => idx >= 0 ? textValue(row[idx]).trim() : '';
+    const qText = val(idxQText);
+    if (!qText) return;
+
+    let rawExtra = val(idxExtra);
+    let forceUnlinked = false;
+    let unlinkedTopicRef = null;
+    if (rawExtra.startsWith('{')) {
+      try {
+        const obj = JSON.parse(rawExtra);
+        if (obj && obj._unlinked) {
+          forceUnlinked = true;
+          unlinkedTopicRef = obj.lastKnownTopic || null;
+          rawExtra = textValue(obj.extraData || '');
+        }
+      } catch {}
+    }
+
+    const rawType = val(idxQType);
+    const typeKey = rawType.toLowerCase();
+    let resolvedType = '';
+    if (typeKey === 'audio response' || typeKey.includes('audio') || typeKey.includes('voice') || typeKey.includes('oral')) resolvedType = 'Audio Response';
+    else if (typeKey === 'fill in the blanks' || typeKey.includes('fill') || typeKey.includes('blank') || typeKey === 'fib') resolvedType = 'Fill in the Blanks';
+    else if (typeKey === 'mcq' || typeKey === 'multiple choice' || typeKey === 'multiple choice question') resolvedType = 'MCQ';
+    else if (!rawType) {
+      const hasOpts = [idxA, idxB, idxC, idxD].some(i => val(i));
+      const accLower = val(idxAccepted).toLowerCase();
+      if (accLower.includes('audio') || accLower.includes('tutor')) resolvedType = 'Audio Response';
+      else resolvedType = hasOpts ? 'MCQ' : 'Fill in the Blanks';
+    } else {
+      // Preserve unknown / future types (MSQ, True/False, Match the Following, etc.) without silently turning into broken MCQs
+      resolvedType = rawType;
+    }
+
+    let qData;
+    if (QUESTION_TYPES[resolvedType]) {
+      qData = QUESTION_TYPES[resolvedType].fromCsvFields({
+        questionText: qText,
+        optionA: val(idxA),
+        optionB: val(idxB),
+        optionC: val(idxC),
+        optionD: val(idxD),
+        correctOption: val(idxCorrect),
+        acceptedAnswers: val(idxAccepted),
+        caseSensitive: val(idxCase),
+        extraData: rawExtra
+      });
+    } else {
+      qData = {
+        type: resolvedType,
+        questionText: qText,
+        rawCsv: {
+          options: [val(idxA), val(idxB), val(idxC), val(idxD)],
+          correctOption: val(idxCorrect),
+          acceptedAnswers: val(idxAccepted),
+          caseSensitive: val(idxCase),
+          extraData: rawExtra
+        }
+      };
+    }
+
+    const topicRef = unlinkedTopicRef || {
+      topic: val(idxTopic),
+      majorCluster: val(idxMajor),
+      subcluster: val(idxSub),
+      treeNumber: val(idxTree),
+      program: val(idxProgram),
+      grade: val(idxGrade),
+      ageGroup: val(idxAge),
+      nodeId: val(idxNode),
+      lessonId: val(idxLesson),
+      _hasMajorCol: idxMajor !== -1,
+      _hasSubCol: idxSub !== -1
+    };
+
+    parsed.push({
+      importedId: val(idxQId),
+      importedOrder: Number(val(idxQOrder)) || 0,
+      fileRowIdx,
+      forceUnlinked,
+      topicRef,
+      coveredTopics: decodeAcceptedAnswers(val(idxCovered)),
+      data: qData
+    });
+  });
+
+  // Sort imported questions cleanly by Question Order when present
+  parsed.sort((a, b) => {
+    const ao = a.importedOrder > 0 ? a.importedOrder : Infinity;
+    const bo = b.importedOrder > 0 ? b.importedOrder : Infinity;
+    return (ao - bo) || (a.fileRowIdx - b.fileRowIdx);
+  });
+  return parsed;
+}
+
+function nextSeqFromQuestions(questions, currentSeq = 1) {
+  let next = Number.isFinite(Number(currentSeq)) && Number(currentSeq) >= 1 ? Number(currentSeq) : 1;
+  for (const q of questions || []) {
+    const m = /^Q-(\d+)$/i.exec(textValue(q?.id).trim());
+    if (m) next = Math.max(next, Number(m[1]) + 1);
+  }
+  return next;
+}
+
+function allocateQuestionId(preferredId = '', usedIds = null) {
+  const cleanPref = textValue(preferredId).trim();
+  const hasId = id => {
+    const key = textValue(id).trim().toLowerCase();
+    return usedIds ? usedIds.has(key) : state.questions.some(q => textValue(q.id).trim().toLowerCase() === key);
+  };
+  if (cleanPref && !hasId(cleanPref)) {
+    const m = /^Q-(\d+)$/i.exec(cleanPref);
+    if (m) state.nextQSeq = Math.max(state.nextQSeq, Number(m[1]) + 1);
+    if (usedIds) usedIds.add(cleanPref.toLowerCase());
+    return cleanPref;
+  }
+  let candidate;
+  do {
+    candidate = 'Q-' + String(state.nextQSeq++).padStart(4, '0');
+  } while (hasId(candidate));
+  if (usedIds) usedIds.add(candidate.toLowerCase());
+  return candidate;
+}
+
+async function handleClusterCsvUpload(file) {
+  const text = decodeBuffer(await file.arrayBuffer());
+  const { headers, records } = parseCsvText(text);
+  const newTopics = extractTopicsFromCsv(headers, records);
+  const embeddedQuestions = parseQuestionsFromCsv(headers, records);
+
+  const targetMissingMajor = newTopics.length > 0 && newTopics.every(t => t._hasMajorCol === false);
+  const targetMissingSub = newTopics.length > 0 && newTopics.every(t => t._hasSubCol === false);
+  const cleanTopics = newTopics.map(({ _hasMajorCol, _hasSubCol, _fromTreeNumber, ...rest }) => rest);
+  pushUndo();
+  const prevSubs = groupSubclusters(state.topics);
+  const prevTopicsByUid = new Map(state.topics.map(t => [t.uid, t]));
+  state.topics = cleanTopics;
+  state.sourceName = file.name;
+
+  // Remap existing questions (including previously unlinked ones whose topic returned!)
+  let preserved = 0, reattached = 0, unlinkedCount = 0;
+  const newSubs = groupSubclusters(cleanTopics);
+  for (const q of state.questions) {
+    const prevSub = !q.topicUid && q.subKey ? prevSubs.get(q.subKey) : null;
+    if (prevSub && q.coveredTopics?.length) {
+      const moved = coveredTopicsIn(prevSub, q.coveredTopics)
+        .map(t => findMatchingTopic(cleanTopics, t, { allowIdAcrossRename: true, targetMissingMajor, targetMissingSub }))
+        .filter(Boolean);
+      if (moved.length) q.coveredTopics = moved.map(t => topicLabel(newSubs.get(subKeyOf(t)), t));
+    }
+    const oldTopic = (q.topicUid ? prevTopicsByUid.get(q.topicUid) : null) || (q.lastKnownTopic?.topic ? q.lastKnownTopic : null);
+    if (oldTopic) {
+      const match = findMatchingTopic(cleanTopics, oldTopic, { allowIdAcrossRename: true, targetMissingMajor, targetMissingSub });
+      if (match) {
+        if (!q.subKey) reattached++;
+        else preserved++;
+        q.topicUid = match.uid;
+        q.subKey = subKeyOf(match);
+        q.lastKnownTopic = null;
+      } else if (q.subKey) {
+        q.topicUid = null;
+        q.subKey = null;
+        q.lastKnownTopic = oldTopic;
+        unlinkedCount++;
+      }
+      continue;
+    }
+    const oldSub = q.subKey ? prevSubs.get(q.subKey) : null;
+    let matchKey = q.subKey && newSubs.has(q.subKey) ? q.subKey : null;
+    if (!matchKey && oldSub) {
+      // Renamed subcluster: follow its topics, only when they all land in one place
+      const landed = new Set(oldSub.topics
+        .map(t => findMatchingTopic(cleanTopics, t, { allowIdAcrossRename: true, targetMissingMajor, targetMissingSub }))
+        .filter(Boolean)
+        .map(subKeyOf));
+      if (landed.size === 1) matchKey = [...landed][0];
+    }
+    if (!matchKey && !oldSub) matchKey = findMatchingSubKey(cleanTopics, q.lastKnownTopic);
+    if (matchKey) {
+      if (!q.subKey) reattached++;
+      else preserved++;
+      q.subKey = matchKey;
+      q.lastKnownTopic = null;
+    } else if (q.subKey) {
+      q.subKey = null;
+      if (oldSub) q.lastKnownTopic = subRef(oldSub);
+      unlinkedCount++;
+    }
+  }
+
+  let importedQuestions = 0, skippedDuplicates = 0;
+  if (embeddedQuestions.length) {
+    if (!state.questions.length || await confirmAction(
+      `This CSV also contains ${embeddedQuestions.length} mapped question(s).`,
+      'Do you want to import those questions as well? (Exact duplicates will be skipped.)',
+      'Import questions too'
+    )) {
+      const stats = importQuestionItems(embeddedQuestions);
+      importedQuestions = stats.imported;
+      skippedDuplicates = stats.skipped;
+    }
+  }
+
+  if (newTopics.length) {
+    const firstKey = 'M:' + (titleKey(newTopics[0].majorCluster) || '__none__');
+    state.openNodes[firstKey] = true;
+    saveOpenNodesPrefs();
+  }
+
+  scheduleSave();
+  renderAll();
+
+  let msg = `Loaded ${newTopics.length} topic(s)/lesson(s) from ${file.name}.`;
+  if (importedQuestions) msg += ` Imported ${importedQuestions} question(s).`;
+  if (skippedDuplicates) msg += ` Skipped ${skippedDuplicates} exact duplicate(s).`;
+  if (preserved) msg += ` Preserved ${preserved} existing mapped question(s).`;
+  if (reattached) msg += ` Re-attached ${reattached} previously unlinked question(s).`;
+  if (unlinkedCount) msg += ` ${unlinkedCount} question(s) moved to Unlinked Questions because their subcluster or topic changed.`;
+  announce(msg, 'success');
+}
+
+function importQuestionItems(items) {
+  // Multi-set deduplication against questions already in the workspace before this import:
+  // - Prevents re-importing the same expert CSV from adding extra copies even after IDs collided/renumbered.
+  // - Still preserves intentional duplicate questions stored within the same CSV file on fresh import.
+  const preExistingExactIdSigs = new Set(state.questions.map(q => q.id + '\0' + questionSignature(q.topicUid || q.subKey, q)));
+  const remainingExistingSigs = new Map();
+  for (const q of state.questions) {
+    const s = questionSignature(q.topicUid || q.subKey, q);
+    remainingExistingSigs.set(s, (remainingExistingSigs.get(s) || 0) + 1);
+  }
+  const usedIds = new Set(state.questions.map(q => textValue(q.id).trim().toLowerCase()).filter(Boolean));
+  let imported = 0, linked = 0, unlinked = 0, skipped = 0;
+
+  for (const item of items) {
+    const canLink = !item.forceUnlinked && state.topics.length > 0;
+    const topicMatch = canLink && item.topicRef?.topic ? findMatchingTopic(state.topics, item.topicRef) : null;
+    let targetKey = null;
+    if (topicMatch) targetKey = subKeyOf(topicMatch);
+    else if (canLink && !item.topicRef?.topic) targetKey = findMatchingSubKey(state.topics, item.topicRef);
+    const targetUid = topicMatch ? topicMatch.uid : null;
+    const sig = questionSignature(targetUid || targetKey, item.data);
+
+    if (item.importedId && preExistingExactIdSigs.has(item.importedId + '\0' + sig)) {
+      const rem = remainingExistingSigs.get(sig) || 0;
+      if (rem > 0) remainingExistingSigs.set(sig, rem - 1);
+      skipped++;
+      continue;
+    }
+    const rem = remainingExistingSigs.get(sig) || 0;
+    if (rem > 0) {
+      remainingExistingSigs.set(sig, rem - 1);
+      skipped++;
+      continue;
+    }
+
+    const assignedId = allocateQuestionId(item.importedId, usedIds);
+    state.questions.push({
+      id: assignedId,
+      subKey: targetKey,
+      topicUid: targetUid,
+      coveredTopics: targetUid ? [] : item.coveredTopics,
+      lastKnownTopic: targetKey ? null : ((item.topicRef?.topic || item.topicRef?.subcluster || item.topicRef?.majorCluster) ? item.topicRef : null),
+      ...item.data
+    });
+    imported++;
+    if (targetKey) linked++;
+    else unlinked++;
+  }
+  return { imported, linked, unlinked, skipped };
+}
+
+function mergeTopicsIntoWorkspace(incomingTopics) {
+  const priorTopics = [...state.topics];
+  let added = 0;
+  let updatedOrder = false;
+  for (const t of incomingTopics) {
+    // 1. Exact cluster + subcluster match against full workspace (including earlier rows of this file)
+    let existing = findExactTopicMatch(state.topics, t);
+    // 2. Fallback (empty cell = unknown) only against topics that existed BEFORE this file,
+    //    so two deliberate topics in the same file (e.g. Math/Intro vs Math/Algebra/Intro) stay separate.
+    if (!existing && priorTopics.length) {
+      existing = findMatchingTopic(priorTopics, t);
+    }
+    if (!existing) {
+      // Never create a new topic when an incoming row has an empty cluster or subcluster
+      // and at least one compatible topic with that name, grade, and program already exists prior to this file.
+      const hasBlankHierarchy = !titleKey(t.majorCluster) || !titleKey(t.subcluster);
+      if (hasBlankHierarchy && priorTopics.some(x =>
+        titleKey(x.topic) === titleKey(t.topic) &&
+        (!titleKey(t.grade) || !titleKey(x.grade) || titleKey(x.grade) === titleKey(t.grade)) &&
+        (!titleKey(t.program) || !titleKey(x.program) || titleKey(x.program) === titleKey(t.program)) &&
+        (!titleKey(t.majorCluster) || titleKey(x.majorCluster) === titleKey(t.majorCluster))
+      )) {
+        continue;
+      }
+      const { _hasMajorCol, _hasSubCol, _fromTreeNumber, _treeSeq, ...cleanTopic } = t;
+      if (Number.isFinite(_treeSeq)) cleanTopic._treeSeq = _treeSeq;
+      state.topics.push(cleanTopic);
+      added++;
+    } else {
+      if (!existing.ageGroup && t.ageGroup) existing.ageGroup = t.ageGroup;
+      if (!existing.nodeId && t.nodeId) existing.nodeId = t.nodeId;
+      if (!existing.lessonId && t.lessonId) existing.lessonId = t.lessonId;
+      if (!existing.course && t.course) existing.course = t.course;
+      if (!existing.subjectGroup && t.subjectGroup) existing.subjectGroup = t.subjectGroup;
+      if (!existing.recordType && t.recordType) existing.recordType = t.recordType;
+      if (t._fromTreeNumber) {
+        if (t.clusterPriority && existing.clusterPriority !== t.clusterPriority) { existing.clusterPriority = t.clusterPriority; updatedOrder = true; }
+        if (t.subclusterPriority && existing.subclusterPriority !== t.subclusterPriority) { existing.subclusterPriority = t.subclusterPriority; updatedOrder = true; }
+        if (Number.isFinite(t._treeSeq) && existing._treeSeq !== t._treeSeq) { existing._treeSeq = t._treeSeq; updatedOrder = true; }
+      } else {
+        if (!existing.clusterPriority && t.clusterPriority) { existing.clusterPriority = t.clusterPriority; updatedOrder = true; }
+        if (!existing.subclusterPriority && t.subclusterPriority) { existing.subclusterPriority = t.subclusterPriority; updatedOrder = true; }
+      }
+      if (!existing.lessonSequence && t.lessonSequence) { existing.lessonSequence = t.lessonSequence; updatedOrder = true; }
+    }
+  }
+  if (added || updatedOrder) assignHierarchyNumbers(state.topics);
+  return added;
+}
+
+function questionSignature(subKey, data) {
+  const parts = [subKey || 'unlinked', data.type, titleKey(data.questionText)];
+  if (data.type === 'MCQ') {
+    parts.push(...(data.options || []).map(titleKey), String(data.correctIndex));
+  } else if (data.type === 'Fill in the Blanks') {
+    if (isArabicFib(data)) {
+      parts.push('options', ...(data.options || []).map(titleKey), String(data.correctIndex ?? -1));
+    } else {
+      parts.push('typed', ...(data.acceptedAnswers || []).map(a => normalizeAnswerForMatch(a)));
+    }
+  } else if (data.type === 'Audio Response') {
+    parts.push(titleKey(data.tutorCriteria), textValue(data.maxDurationSec));
+  } else if (data.rawCsv) {
+    parts.push(...(data.rawCsv.options || []).map(titleKey), titleKey(data.rawCsv.correctOption), titleKey(data.rawCsv.acceptedAnswers));
+  }
+  return parts.join('||');
+}
+
+async function handleQuestionsCsvUpload(fileList) {
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+
+  const decodedFiles = [];
+  for (const file of files) {
+    const text = decodeBuffer(await file.arrayBuffer());
+    const { headers, records } = parseCsvText(text);
+    const items = parseQuestionsFromCsv(headers, records);
+    let topics = [];
+    try { topics = extractTopicsFromCsv(headers, records); }
+    catch { topics = []; }
+    if (!items.length && !topics.length) {
+      throw new Error(`No questions or cluster topics were found in "${file.name}".`);
+    }
+    decodedFiles.push({ file, items, topics });
+  }
+
+  pushUndo();
+  let totalAddedTopics = 0, totalImported = 0, linked = 0, unlinked = 0, skippedDuplicates = 0;
+  const compiledNames = decodedFiles.map(d => d.file.name);
+
+  // Pass 1: Add all topics across all selected files ordered by file cluster completeness first
+  // (files with Major + Subcluster first, then partial ones) so clusterless topics never absorb clustered ones.
+  const fileCompleteness = d => {
+    if (!d.topics.length) return 0;
+    const hasMaj = d.topics.some(t => Boolean(titleKey(t.majorCluster)));
+    const hasSub = d.topics.some(t => Boolean(titleKey(t.subcluster)));
+    const hasTree = d.topics.some(t => Boolean(t._fromTreeNumber));
+    return (hasMaj ? 4 : 0) + (hasSub ? 2 : 0) + (hasTree ? 1 : 0);
+  };
+  const filesByDetail = [...decodedFiles].sort((a, b) => fileCompleteness(b) - fileCompleteness(a));
+  for (const { topics } of filesByDetail) {
+    if (topics.length) {
+      totalAddedTopics += mergeTopicsIntoWorkspace(topics);
+    }
+  }
+
+  // Pass 2: Import questions across all selected files against the merged topic tree
+  for (const { items } of decodedFiles) {
+    const res = importQuestionItems(items);
+    totalImported += res.imported;
+    linked += res.linked;
+    unlinked += res.unlinked;
+    skippedDuplicates += res.skipped;
+  }
+
+  if (!state.sourceName && state.topics.length) {
+    state.sourceName = compiledNames.length > 1
+      ? `Compiled (${compiledNames.length} CSVs)`
+      : compiledNames[0];
+  } else if (compiledNames.length && state.sourceName && !state.sourceName.includes('Compiled')) {
+    if (totalAddedTopics > 0) state.sourceName = `${state.sourceName} + ${compiledNames.length} compiled CSV(s)`;
+  }
+
+  if (state.topics.length) {
+    const firstKey = 'M:' + (titleKey(state.topics[0].majorCluster) || '__none__');
+    state.openNodes[firstKey] = true;
+    saveOpenNodesPrefs();
+  }
+
+  scheduleSave();
+  renderAll();
+
+  let msg = `Compiled ${files.length} CSV file(s): added ${totalImported} question(s)`;
+  if (totalAddedTopics) msg += ` and merged ${totalAddedTopics} new topic(s)/lesson(s)`;
+  msg += '.';
+  if (linked) msg += ` ${linked} linked to matching subclusters or topics.`;
+  if (unlinked) msg += ` ${unlinked} placed in Unlinked Questions.`;
+  if (skippedDuplicates) msg += ` Skipped ${skippedDuplicates} exact duplicate(s).`;
+  announce(msg, 'success');
+}
+
+// =============================================================================
+// 6. TREE GROUPING, FILTERING & RENDERING
+// =============================================================================
+// A question sits on a subcluster (q.subKey) or, when q.topicUid is also set, on one topic / lesson inside it.
+function subKeyOf(t) {
+  return (titleKey(t?.majorCluster) || '__none__') + '::' + (titleKey(t?.subcluster) || '__none__');
+}
+
+function groupSubclusters(topics = state.topics) {
+  const map = new Map();
+  for (const t of topics) {
+    const key = subKeyOf(t);
+    if (!map.has(key)) {
+      map.set(key, {
+        key,
+        majorCluster: t.majorCluster,
+        subcluster: t.subcluster,
+        number: t._subNumber || '',
+        name: t.subcluster || 'No subcluster',
+        topics: []
+      });
+    }
+    map.get(key).topics.push(t);
+  }
+  return map;
+}
+
+// A value shared by every topic of the subcluster, otherwise blank
+function sharedValue(sub, field) {
+  const values = sub.topics.map(t => textValue(t[field]).trim());
+  return values.every(v => titleKey(v) === titleKey(values[0])) ? values[0] : '';
+}
+
+function subValues(sub, field) {
+  return sub ? uniqueByKey(sub.topics.map(t => t[field])).join(', ') : '';
+}
+
+function subRef(sub) {
+  return { majorCluster: sub.majorCluster, subcluster: sub.subcluster };
+}
+
+// Name of a topic inside its subcluster; details are added only when two topics share a name
+function topicLabel(sub, topic) {
+  if (sub.topics.filter(t => titleKey(t.topic) === titleKey(topic.topic)).length < 2) return topic.topic;
+  const extra = [topic.program, topic.grade, topic.nodeId && 'Node ' + topic.nodeId, topic.lessonId && 'Lesson ' + topic.lessonId].filter(Boolean).join(', ');
+  return extra ? `${topic.topic} (${extra})` : topic.topic;
+}
+
+function coveredTopicsIn(sub, labels) {
+  if (!sub) return [];
+  const keys = new Set((labels || []).map(titleKey));
+  return sub.topics.filter(t => keys.has(titleKey(topicLabel(sub, t))) || keys.has(titleKey(t.topic)));
+}
+
+// "Topics covered" dropdown, shown only for subcluster-level questions
+function renderCoverField(sub) {
+  const field = byId('coverField');
+  field.replaceChildren();
+  field.hidden = !sub;
+  if (!sub) return;
+
+  const dd = el('details', 'cover-dd');
+  const summary = el('summary');
+  const summaryText = el('span');
+  summary.append(summaryText);
+  const list = el('div', 'cover-list');
+  const chosen = new Set(coveredTopicsIn(sub, activeEditor.covered));
+  const update = () => {
+    const names = sub.topics.filter(t => chosen.has(t)).map(t => topicLabel(sub, t));
+    activeEditor.covered = names;
+    summaryText.textContent = names.length ? `${names.length} of ${sub.topics.length} selected: ${names.join(', ')}` : 'Select topics';
+  };
+  sub.topics.forEach(topic => {
+    const row = el('label', 'cover-option');
+    const box = el('input');
+    box.type = 'checkbox';
+    box.checked = chosen.has(topic);
+    box.addEventListener('change', () => {
+      if (box.checked) chosen.add(topic); else chosen.delete(topic);
+      update();
+    });
+    row.append(box, el('span', '', topicLabel(sub, topic)));
+    list.append(row);
+  });
+  update();
+  dd.append(summary, list);
+  field.append(el('label', '', 'Topics covered by this question'), dd);
+}
+
+byId('questionDialog').addEventListener('click', e => {
+  const dd = byId('coverField').querySelector('details');
+  if (dd && !dd.contains(e.target)) dd.open = false;
+});
+
+// Find the subcluster an imported or previously saved reference points to
+function findMatchingSubKey(topics, ref) {
+  if (!ref) return null;
+  const major = titleKey(ref.majorCluster);
+  const sub = titleKey(ref.subcluster);
+  if (ref.topic) {
+    const match = findMatchingTopic(topics, ref);
+    if (match) return subKeyOf(match);
+  }
+  const groups = groupSubclusters(topics);
+  if (!major && !sub) {
+    const blank = '__none__::__none__';
+    return ref.treeNumber && groups.has(blank) ? blank : null;
+  }
+  const exact = subKeyOf(ref);
+  if (groups.has(exact)) return exact;
+  const candidates = [...groups.values()].filter(g =>
+    (!major || titleKey(g.majorCluster) === major) && (!sub || titleKey(g.subcluster) === sub)
+  );
+  return candidates.length === 1 ? candidates[0].key : null;
+}
+
+// Keep q.subKey in step with the topic a question is linked to
+function syncQuestionLinks(questions, topics) {
+  const byUid = new Map(topics.map(t => [t.uid, t]));
+  return questions.map(q => {
+    if (!q.topicUid) return q;
+    const topic = byUid.get(q.topicUid);
+    return topic ? { ...q, subKey: subKeyOf(topic) } : { ...q, topicUid: null, subKey: q.subKey || null };
+  });
+}
+
+function questionsForTopic(topicUid) {
+  return state.questions.filter(q => q.topicUid === topicUid);
+}
+
+// Questions that share a list (same subcluster level, or same topic) for numbering and ordering
+function peerQuestions(q) {
+  return state.questions.filter(x => x.subKey === q.subKey && (x.topicUid || null) === (q.topicUid || null));
+}
+
+function questionsForSub(subKey) {
+  return state.questions.filter(q => q.subKey === subKey);
+}
+
+function unlinkedQuestions() {
+  return state.questions.filter(q => !q.subKey);
+}
+
+function questionMatchesSearch(q) {
+  const { search } = state.filters;
+  if (!search) return true;
+  return matchesNormalizedQuery([
+    q.id, q.type, q.questionText,
+    ...(q.options || []),
+    ...(q.acceptedAnswers || []),
+    q.tutorCriteria || ''
+  ], search);
+}
+
+function topicSearchParts(topic) {
+  return [
+    topic.topic, topic.majorCluster, topic.subcluster,
+    topic.program, topic.grade, topic.ageGroup,
+    topic.nodeId, topic.lessonId
+  ];
+}
+
+function visibleQuestionsForSub(sub, qList) {
+  const { search, type } = state.filters;
+  const hits = t => matchesNormalizedQuery(topicSearchParts(t), search);
+  return qList.filter(q => {
+    if (type && q.type !== type) return false;
+    if (!search) return true;
+    const owners = q.topicUid ? sub.topics.filter(t => t.uid === q.topicUid) : sub.topics;
+    return owners.some(hits) || questionMatchesSearch(q);
+  });
+}
+
+// Returns the topics to show for a subcluster, or null when the subcluster is filtered out
+function filterSubcluster(sub, qList, visibleQ) {
+  const { search, program, grade, cluster, type, coverage } = state.filters;
+  if (cluster && titleKey(sub.majorCluster) !== titleKey(cluster)) return null;
+  if (coverage === 'missing' && qList.length > 0) return null;
+  if (coverage === 'has' && qList.length === 0) return null;
+  if (type && visibleQ.length === 0) return null;
+
+  const inScope = sub.topics.filter(t =>
+    (!program || titleKey(t.program) === titleKey(program)) &&
+    (!grade || titleKey(t.grade) === titleKey(grade))
+  );
+  if (!inScope.length) return null;
+  if (!search) return inScope;
+  const matched = inScope.filter(t => matchesNormalizedQuery(topicSearchParts(t), search) || visibleQ.some(q => q.topicUid === t.uid));
+  if (matched.length) return matched;
+  return visibleQ.length ? inScope : null;
+}
+
+function buildFilteredHierarchy() {
+  const majors = new Map();
+  for (const group of groupSubclusters().values()) {
+    const qList = questionsForSub(group.key);
+    const visibleQ = visibleQuestionsForSub(group, qList);
+    const topics = filterSubcluster(group, qList, visibleQ);
+    if (!topics) continue;
+
+    const mKey = titleKey(group.majorCluster) || '__none__';
+    if (!majors.has(mKey)) {
+      majors.set(mKey, {
+        key: 'M:' + mKey,
+        name: group.majorCluster || 'No major cluster',
+        number: group.topics[0]._majorNumber || '1',
+        subs: []
+      });
+    }
+    majors.get(mKey).subs.push({
+      key: 'S:' + group.key,
+      group,
+      name: group.name,
+      number: group.number || `${majors.get(mKey).number}.1`,
+      items: topics,
+      questions: qList,
+      visibleQuestions: visibleQ.filter(q => !q.topicUid || topics.some(t => t.uid === q.topicUid))
+    });
+  }
+  return [...majors.values()].map(m => ({
+    ...m,
+    totalTopics: m.subs.reduce((sum, s) => sum + s.items.length, 0),
+    totalQuestions: m.subs.reduce((sum, s) => sum + s.visibleQuestions.length, 0)
+  }));
+}
+
+function uniqueByKey(values) {
+  const map = new Map();
+  for (const v of values) {
+    const clean = textValue(v).trim();
+    if (!clean) continue;
+    const k = titleKey(clean);
+    if (!map.has(k)) map.set(k, clean);
+  }
+  return [...map.values()];
+}
+
+function renderFilterOptions() {
+  const programs = uniqueByKey(state.topics.map(t => t.program)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+  const grades = uniqueByKey(state.topics.map(t => t.grade)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+  const clusters = uniqueByKey(state.topics.map(t => t.majorCluster));
+
+  const syncSelect = (sel, values, defaultLabel, current) => {
+    sel.replaceChildren(el('option', '', defaultLabel));
+    sel.firstChild.value = '';
+    for (const v of values) {
+      const opt = el('option', '', v);
+      opt.value = v;
+      sel.append(opt);
+    }
+    const matched = current ? values.find(v => titleKey(v) === titleKey(current)) : '';
+    sel.value = matched || '';
+    return sel.value;
+  };
+
+  state.filters.program = syncSelect(byId('programFilter'), programs, 'All programs', state.filters.program);
+  state.filters.grade = syncSelect(byId('gradeFilter'), grades, 'All grades', state.filters.grade);
+  state.filters.cluster = syncSelect(byId('clusterFilter'), clusters, 'All clusters', state.filters.cluster);
+
+  const activeParts = [];
+  if (state.filters.program) activeParts.push(`Program: ${state.filters.program}`);
+  if (state.filters.grade) activeParts.push(`Grade: ${state.filters.grade}`);
+  if (state.filters.cluster) activeParts.push(`Cluster: ${state.filters.cluster}`);
+  if (state.filters.type) activeParts.push(`Type: ${state.filters.type}`);
+  if (state.filters.coverage) activeParts.push(`Coverage: ${state.filters.coverage === 'missing' ? '0 questions' : 'Has questions'}`);
+  if (state.filters.search) activeParts.push(`Search: "${state.filters.search}"`);
+
+  byId('filterSummary').textContent = activeParts.length ? `Filters: ${activeParts.join(' · ')}` : '';
+  byId('clearFiltersBtn').disabled = !activeParts.length;
+}
+
+function renderMetrics() {
+  const totalTopics = state.topics.length;
+  const majorsCount = new Set(state.topics.map(t => titleKey(t.majorCluster) || '__none__')).size;
+  const subKeys = [...groupSubclusters().keys()];
+  const mappedSubs = subKeys.filter(k => questionsForSub(k).length > 0).length;
+  const unmappedSubs = subKeys.length - mappedSubs;
+  const totalQ = state.questions.length;
+  const mcqCount = state.questions.filter(q => q.type === 'MCQ').length;
+  const fibCount = state.questions.filter(q => q.type === 'Fill in the Blanks').length;
+  const audioCount = state.questions.filter(q => q.type === 'Audio Response').length;
+  const unlinked = unlinkedQuestions().length;
+
+  byId('statTopics').textContent = totalTopics.toLocaleString();
+  byId('statClusters').textContent = `${majorsCount} major cluster${majorsCount === 1 ? '' : 's'}`;
+  byId('statMapped').textContent = mappedSubs.toLocaleString();
+  byId('statUnmapped').textContent = `${unmappedSubs} without questions`;
+  byId('statMappedCard').className = 'card metric' + (totalTopics && unmappedSubs === 0 ? ' good' : totalTopics ? ' warn' : '');
+  byId('statQuestions').textContent = totalQ.toLocaleString();
+  byId('statBreakdown').textContent = `${mcqCount} MCQ · ${fibCount} Fill in the Blanks · ${audioCount} Audio`;
+
+  byId('statUnlinked').textContent = unlinked.toLocaleString();
+  byId('statUnlinkedCard').hidden = unlinked === 0;
+  byId('statUnlinkedCard').className = 'card metric' + (unlinked ? ' warn' : '');
+
+  const hasTopics = totalTopics > 0;
+  const treeControlsEnabled = hasTopics && state.view === 'tree';
+  byId('expandAllBtn').disabled = !treeControlsEnabled;
+  byId('collapseAllBtn').disabled = !treeControlsEnabled;
+  byId('clearAllBtn').disabled = !hasTopics && totalQ === 0;
+  byId('readinessBtn').disabled = !hasTopics && totalQ === 0;
+  byId('exportBtn').disabled = !hasTopics && totalQ === 0;
+
+  byId('sourceInfo').textContent = state.sourceName
+    ? `Cluster source: ${state.sourceName} · ${totalTopics} topic(s)/lesson(s)`
+    : (totalQ ? `${totalQ} unlinked question(s) in workspace` : 'No Cluster Map CSV loaded yet.');
+}
+
+function renderQuestionCard(q, indexInSub, totalInSub, isUnlinked = false, visibleIndex = indexInSub, visibleTotal = totalInSub) {
+  const handler = getHandler(q.type);
+  const issue = validateQuestion(q);
+  const card = el('div', 'q-card');
+
+  const head = el('div', 'q-card-head');
+  const idRow = el('div', 'q-card-id');
+  if (!isUnlinked) idRow.append(el('span', 'q-order', `Q${indexInSub + 1}`));
+  idRow.append(
+    el('span', `tag ${handler.badgeClass}`, handler.id === '__unsupported__' ? q.type : handler.shortLabel),
+    el('span', 'tag id', q.id)
+  );
+  if (issue) {
+    const inc = el('span', 'tag incomplete', 'Incomplete');
+    inc.title = issue.message;
+    idRow.append(inc);
+  }
+  const fromName = q.lastKnownTopic?.topic || q.lastKnownTopic?.subcluster || q.lastKnownTopic?.majorCluster;
+  if (isUnlinked && fromName) {
+    idRow.append(el('span', 'tag meta-pill', `From: ${fromName}`));
+  }
+
+  const acts = el('div', 'q-actions');
+  if (!isUnlinked && visibleTotal > 1) {
+    const up = btn('↑', 'text-button', () => moveQuestionOrder(q.id, -1));
+    up.disabled = visibleIndex <= 0;
+    up.title = 'Move up';
+    const down = btn('↓', 'text-button', () => moveQuestionOrder(q.id, 1));
+    down.disabled = visibleIndex < 0 || visibleIndex >= visibleTotal - 1;
+    down.title = 'Move down';
+    acts.append(up, down);
+  }
+  acts.append(
+    btn('Test', 'text-button', () => openStudentPreview(q)),
+    btn(handler.id === '__unsupported__' ? 'View' : 'Edit', 'text-button', () => openQuestionModal(q.subKey, q)),
+    btn('Duplicate', 'text-button', () => duplicateQuestion(q.id)),
+    btn(isUnlinked ? 'Assign…' : 'Move', 'text-button', () => openAssignModal(q.id)),
+    btn('Delete', 'text-button danger', () => deleteQuestion(q.id))
+  );
+  head.append(idRow, acts);
+
+  const stem = el('p', 'q-stem');
+  stem.dir = 'auto';
+  if (q.type === 'Fill in the Blanks') stem.append(renderFormattedStem(q.questionText));
+  else stem.textContent = q.questionText;
+
+  card.append(head, stem, handler.renderCardBody(q));
+  if (!q.topicUid && q.coveredTopics?.length) {
+    const row = el('div', 'fib-answers-row');
+    row.append(el('span', 'fib-label', 'Topics covered:'), ...q.coveredTopics.map(name => el('span', 'tag meta-pill', name)));
+    card.append(row);
+  }
+  return card;
+}
+
+function renderUnlinked() {
+  const allUnlinked = unlinkedQuestions();
+  const sec = byId('unlinkedSection');
+  if (!allUnlinked.length) {
+    sec.hidden = true;
+    byId('unlinkedList').replaceChildren();
+    return;
+  }
+  // Hide unlinked panel when a topic-scoped filter (Program, Grade, Cluster, or 0-questions coverage) is active, matching Questions table
+  if (state.filters.program || state.filters.grade || state.filters.cluster || state.filters.coverage === 'missing') {
+    sec.hidden = true;
+    byId('unlinkedList').replaceChildren();
+    return;
+  }
+  const filtered = allUnlinked.filter(q => {
+    if (state.filters.type && q.type !== state.filters.type) return false;
+    if (state.filters.search && !questionMatchesSearch(q) && !matchesNormalizedQuery([q.lastKnownTopic?.topic, q.lastKnownTopic?.subcluster], state.filters.search)) return false;
+    return true;
+  });
+  sec.hidden = false;
+  if (!filtered.length) {
+    byId('unlinkedList').replaceChildren(el('p', 'topic-empty-msg', `None of the ${allUnlinked.length} unlinked question(s) match your active filters.`));
+    return;
+  }
+  byId('unlinkedList').replaceChildren(...filtered.map((q, i) => renderQuestionCard(q, i, filtered.length, true)));
+}
+
+function renderClusterTree() {
+  const hasTopics = state.topics.length > 0;
+  byId('emptyState').hidden = hasTopics;
+  const container = byId('treeContainer');
+  container.hidden = !hasTopics;
+
+  if (!hasTopics) {
+    container.replaceChildren();
+    byId('statusSummary').textContent = 'Upload your Cluster Map CSV to display subclusters and add questions.';
+    byId('filterSummary').textContent = '';
+    return;
+  }
+
+  const hierarchy = buildFilteredHierarchy();
+  const filtering = Object.values(state.filters).some(Boolean);
+  let shownTopics = 0, shownQuestions = 0;
+
+  if (!hierarchy.length) {
+    const empty = el('div', 'empty');
+    empty.append(el('h3', '', 'No matching topics or questions'), el('p', '', 'Try clearing one of the filters or search terms.'));
+    container.replaceChildren(empty);
+    byId('statusSummary').innerHTML = `Showing <b>0</b> of <b>${state.topics.length}</b> topics`;
+    return;
+  }
+
+  const rootList = el('ul', 'tree-list');
+
+  for (const major of hierarchy) {
+    const mLi = el('li', 'tree-item');
+    const mDet = el('details', 'tree-node tree-major');
+    mDet.open = filtering || Boolean(state.openNodes[major.key]);
+    mDet.addEventListener('toggle', () => { if (!filtering) { state.openNodes[major.key] = mDet.open; saveOpenNodesPrefs(); } });
+
+    const mSum = el('summary');
+    mSum.append(
+      el('span', 'tree-chevron'),
+      el('span', 'tree-number', major.number),
+      el('span', 'tree-label', major.name)
+    );
+    const mBadges = el('span', 'tree-badges');
+    mBadges.append(
+      el('span', 'tag meta-pill', `${major.totalTopics} topic${major.totalTopics === 1 ? '' : 's'}`),
+      el('span', 'tag qcount' + (major.totalQuestions ? ' has-q' : ''), `${major.totalQuestions} question${major.totalQuestions === 1 ? '' : 's'}`)
+    );
+    mSum.append(mBadges);
+    mDet.append(mSum);
+
+    const subUl = el('ul', 'tree-children');
+    for (const sub of major.subs) {
+      const sLi = el('li', 'tree-item');
+      const sDet = el('details', 'tree-node tree-sub');
+      sDet.open = filtering || Boolean(state.openNodes[sub.key]);
+      sDet.addEventListener('toggle', () => { if (!filtering) { state.openNodes[sub.key] = sDet.open; saveOpenNodesPrefs(); } });
+
+      const sSum = el('summary');
+      sSum.append(
+        el('span', 'tree-chevron'),
+        el('span', 'tree-number', sub.number),
+        el('span', 'tree-label', sub.name)
+      );
+      const sBadges = el('span', 'tree-badges');
+      const sCount = sub.visibleQuestions.length;
+      sBadges.append(
+        el('span', 'tag meta-pill', `${sub.items.length} topic${sub.items.length === 1 ? '' : 's'}`),
+        el('span', 'tag qcount' + (sCount ? ' has-q' : ''), `${sCount} question${sCount === 1 ? '' : 's'}`)
+      );
+      const addBtn = btn('Add Questions', 'button primary sm sub-add', e => {
+        e.preventDefault();   // keep the subcluster from opening / closing
+        e.stopPropagation();
+        openQuestionModal(sub.group.key, null);
+      });
+      sSum.append(sBadges, addBtn);
+      sDet.append(sSum);
+
+      shownQuestions += sCount;
+      const directAll = sub.questions.filter(q => !q.topicUid);
+      const directVisible = sub.visibleQuestions.filter(q => !q.topicUid);
+      if (directVisible.length) {
+        const qWrap = el('div', 'sub-questions');
+        directVisible.forEach((q, vIdx) => {
+          qWrap.append(renderQuestionCard(q, directAll.indexOf(q), directAll.length, false, vIdx, directVisible.length));
+        });
+        sDet.append(qWrap);
+      }
+
+      const topicUl = el('ul', 'tree-children');
+      sub.items.forEach(topic => {
+        shownTopics++;
+        const tLi = el('li', 'tree-item');
+        const tKey = 'T:' + topic.uid;
+        const tDet = el('details', 'tree-node tree-topic');
+        tDet.open = filtering || Boolean(state.openNodes[tKey]);
+        tDet.addEventListener('toggle', () => { if (!filtering) { state.openNodes[tKey] = tDet.open; saveOpenNodesPrefs(); } });
+
+        const tSum = el('summary');
+        tSum.append(
+          el('span', 'tree-chevron'),
+          el('span', 'tree-number', topic._topicNumber || `${sub.number}.1`),
+          el('span', 'tree-label', topic.topic)
+        );
+        const badges = el('span', 'tree-badges');
+        if (topic.program) badges.append(el('span', 'tag program' + (topic.program.toLowerCase() === 'ips' ? ' ips' : ''), topic.program));
+        if (topic.grade) badges.append(el('span', 'tag grade', topic.grade));
+        if (topic.ageGroup) badges.append(el('span', 'tag age', topic.ageGroup));
+        if (topic.nodeId) badges.append(el('span', 'tag id', `Node ${topic.nodeId}`));
+        if (topic.lessonId) badges.append(el('span', 'tag id', `Lesson ${topic.lessonId}`));
+        const questions = sub.questions.filter(q => q.topicUid === topic.uid);
+        const visibleQuestions = sub.visibleQuestions.filter(q => q.topicUid === topic.uid);
+        const qCountVal = visibleQuestions.length;
+        badges.append(el('span', 'tag qcount' + (qCountVal ? ' has-q' : ''), `${qCountVal} question${qCountVal === 1 ? '' : 's'}`));
+        tSum.append(badges);
+
+        const body = el('div', 'topic-body');
+        const metaParts = [
+          topic.course && `Course: ${topic.course}`,
+          topic.subjectGroup && `Subject: ${topic.subjectGroup}`,
+          topic.recordType && `Type: ${topic.recordType}`
+        ].filter(Boolean);
+        if (metaParts.length) {
+          body.append(el('div', 'topic-meta-bar', metaParts.join('  •  ')));
+        }
+
+        if (!questions.length) {
+          body.append(el('p', 'topic-empty-msg', 'No questions added under this topic yet. Click "+ Add Question" below to add an MCQ, Fill in the Blanks, or Audio Response question.'));
+        } else if (!visibleQuestions.length) {
+          body.append(el('p', 'topic-empty-msg', 'No questions in this topic match your active Question type / search filter.'));
+        } else {
+          const qWrap = el('div', 'topic-questions');
+          visibleQuestions.forEach((q, vIdx) => {
+            qWrap.append(renderQuestionCard(q, questions.indexOf(q), questions.length, false, vIdx, visibleQuestions.length));
+          });
+          body.append(qWrap);
+        }
+
+        const footer = el('div', 'topic-footer');
+        footer.append(btn('+ Add Question', 'button primary sm', () => {
+          state.openNodes[tKey] = true;
+          openQuestionModal(sub.group.key, null, topic.uid);
+        }));
+        body.append(footer);
+
+        tDet.append(tSum, body);
+        tLi.append(tDet);
+        topicUl.append(tLi);
+      });
+
+      sDet.append(topicUl);
+      sLi.append(sDet);
+      subUl.append(sLi);
+    }
+
+    mDet.append(subUl);
+    mLi.append(mDet);
+    rootList.append(mLi);
+  }
+
+  container.replaceChildren(rootList);
+  byId('statusSummary').innerHTML = `Showing <b>${shownTopics}</b> of <b>${state.topics.length}</b> topic(s) · <b>${shownQuestions}</b> mapped question(s)`;
+}
+
+function renderQuestionsTable() {
+  const subs = groupSubclusters();
+  const rows = [];
+  for (const q of state.questions) {
+    const sub = q.subKey ? subs.get(q.subKey) : null;
+    const topic = q.topicUid ? sub?.topics.find(t => t.uid === q.topicUid) : null;
+    const owners = topic ? [topic] : (sub?.topics || []);
+    const has = (field, value) => owners.some(t => titleKey(t[field]) === titleKey(value));
+    if (state.filters.program && !has('program', state.filters.program)) continue;
+    if (state.filters.grade && !has('grade', state.filters.grade)) continue;
+    if (state.filters.cluster && titleKey(sub?.majorCluster) !== titleKey(state.filters.cluster)) continue;
+    if (state.filters.type && q.type !== state.filters.type) continue;
+    if (state.filters.coverage === 'missing') continue;
+    if (state.filters.search) {
+      if (!matchesNormalizedQuery([
+        q.id, q.type, q.questionText, ...(q.options || []), ...(q.acceptedAnswers || []),
+        q.tutorCriteria || '',
+        ...owners.flatMap(topicSearchParts)
+      ], state.filters.search)) continue;
+    }
+    rows.push({ q, sub, topic });
+  }
+
+  const hasRows = rows.length > 0;
+  byId('tableEmpty').hidden = hasRows;
+  byId('tableScroll').hidden = !hasRows;
+  byId('pageBar').hidden = !hasRows;
+
+  if (!hasRows) {
+    byId('tableBody').replaceChildren();
+    byId('statusSummary').innerHTML = `Showing <b>0</b> questions`;
+    return;
+  }
+
+  const lastPage = Math.max(0, Math.ceil(rows.length / PAGE_SIZE) - 1);
+  state.page = Math.min(state.page, lastPage);
+  const start = state.page * PAGE_SIZE;
+  const end = Math.min(start + PAGE_SIZE, rows.length);
+
+  byId('pageInfo').textContent = `${start + 1}–${end} of ${rows.length} question(s)`;
+  byId('prevPageBtn').disabled = state.page === 0;
+  byId('nextPageBtn').disabled = state.page === lastPage;
+  byId('statusSummary').innerHTML = `Showing <b>${rows.length}</b> question(s)`;
+
+  const trs = rows.slice(start, end).map(({ q, sub, topic }, idx) => {
+    const tr = el('tr');
+    const handler = getHandler(q.type);
+    const issue = validateQuestion(q);
+
+    const cell = (label, text) => {
+      const td = el('td', '', text);
+      td.setAttribute('data-label', label);
+      return td;
+    };
+    tr.append(
+      cell('#', String(start + idx + 1)),
+      cell('Question ID', q.id + (issue ? ' ⚠' : '')),
+      cell('Topic / Lesson', topic ? topic.topic : (sub ? (q.coveredTopics?.length ? 'Covers: ' + q.coveredTopics.join(', ') : '—') : 'Unlinked')),
+      cell('Cluster & Subcluster', sub ? [sub.majorCluster, sub.name].filter(Boolean).join(' → ') : '—'),
+      cell('Program / Grade', (topic ? [topic.program, topic.grade] : [subValues(sub, 'program'), subValues(sub, 'grade')]).filter(Boolean).join(' · ') || '—'),
+      cell('Type', handler.id === '__unsupported__' ? q.type : handler.shortLabel),
+      cell('Question Text', q.questionText),
+      cell('Answer Summary', handler.summarizeText(q))
+    );
+    const tdAct = el('td');
+    tdAct.setAttribute('data-label', 'Actions');
+    const actGroup = el('div', 'action-group');
+    const visibleSubQs = sub ? visibleQuestionsForSub(sub, peerQuestions(q)) : [];
+    const posInVisible = visibleSubQs.indexOf(q);
+    if (sub && visibleSubQs.length > 1) {
+      const up = btn('↑', 'text-button', () => moveQuestionOrder(q.id, -1));
+      up.disabled = posInVisible <= 0;
+      up.title = 'Move up';
+      const down = btn('↓', 'text-button', () => moveQuestionOrder(q.id, 1));
+      down.disabled = posInVisible === -1 || posInVisible >= visibleSubQs.length - 1;
+      down.title = 'Move down';
+      actGroup.append(up, down);
+    }
+    actGroup.append(
+      btn('Test', 'text-button', () => openStudentPreview(q)),
+      btn(handler.id === '__unsupported__' ? 'View' : 'Edit', 'text-button', () => openQuestionModal(q.subKey, q)),
+      btn('Duplicate', 'text-button', () => duplicateQuestion(q.id)),
+      btn(sub ? 'Move' : 'Assign…', 'text-button', () => openAssignModal(q.id)),
+      btn('Delete', 'text-button danger', () => deleteQuestion(q.id))
+    );
+    tdAct.append(actGroup);
+    tr.append(tdAct);
+    return tr;
+  });
+  byId('tableBody').replaceChildren(...trs);
+}
+
+function renderAll() {
+  renderFilterOptions();
+  renderMetrics();
+  renderUnlinked();
+  const isTree = state.view === 'tree';
+  byId('treeTab').setAttribute('aria-selected', isTree ? 'true' : 'false');
+  byId('treeTab').tabIndex = isTree ? 0 : -1;
+  byId('tableTab').setAttribute('aria-selected', isTree ? 'false' : 'true');
+  byId('tableTab').tabIndex = isTree ? -1 : 0;
+  if (isTree) {
+    byId('treeView').hidden = false;
+    byId('tableView').hidden = true;
+    byId('viewHeading').textContent = 'Cluster Question Tree';
+    renderClusterTree();
+  } else {
+    byId('treeView').hidden = true;
+    byId('tableView').hidden = false;
+    byId('viewHeading').textContent = 'Questions Table';
+    renderQuestionsTable();
+  }
+  rememberView();
+}
+
+// =============================================================================
+// 7. QUESTION EDITOR MODAL, PREVIEW, MOVE & CRUD ACTIONS
+// =============================================================================
+let activeEditor = null;
+let confirmingDiscard = false;
+let allowQuestionDialogClose = false;
+let reorderingConfirmDialog = false;
+
+function closeQuestionDialogNow() {
+  allowQuestionDialogClose = true;
+  activeEditor = null;
+  if (byId('questionDialog').open) byId('questionDialog').close();
+  allowQuestionDialogClose = false;
+}
+
+function openUnsupportedViewer(q) {
+  byId('previewDialogTitle').textContent = `View Preserved Question · ${q.id} (${q.type})`;
+  const body = byId('previewBody');
+  body.replaceChildren();
+  const stem = el('p', 'q-stem', q.questionText);
+  stem.dir = 'auto';
+  stem.style.marginBottom = '10px';
+  body.append(stem, UNSUPPORTED_TYPE_HANDLER.renderCardBody(q));
+  const note = el('p', '', `"${q.type}" questions cannot be edited in Phase 1 yet, so your original fields are preserved read-only to prevent data loss. You can still Move or Delete this row.`);
+  note.style.margin = '12px 0 0';
+  note.style.color = 'var(--muted)';
+  note.style.fontSize = '.88rem';
+  body.append(note);
+  byId('previewDialog').showModal();
+}
+
+function openQuestionModal(subKey, existingQuestion = null, topicUid = null) {
+  if (existingQuestion && !QUESTION_TYPES[existingQuestion.type]) {
+    openUnsupportedViewer(existingQuestion);
+    return;
+  }
+  const sub = subKey ? groupSubclusters().get(subKey) : null;
+  const targetUid = existingQuestion ? existingQuestion.topicUid : topicUid;
+  const topic = targetUid ? sub?.topics.find(t => t.uid === targetUid) : null;
+  const isEdit = Boolean(existingQuestion);
+  const initialType = existingQuestion?.type || 'MCQ';
+  const initialVariant = initialType === 'Fill in the Blanks' ? (isArabicFib(existingQuestion) ? 'options' : 'typed') : 'default';
+  const handler = QUESTION_TYPES[initialType];
+  const initialDraft = existingQuestion ? handler.cloneData(existingQuestion) : handler.createDraft();
+  if (initialType === 'Fill in the Blanks') initialDraft.fibSelectMode = initialVariant;
+
+  activeEditor = {
+    subKey: sub ? sub.key : null,
+    topicUid: topic ? topic.uid : null,
+    covered: [...(existingQuestion?.coveredTopics || [])],
+    editingId: existingQuestion ? existingQuestion.id : null,
+    selectedType: initialType,
+    selectedVariant: initialVariant,
+    draft: initialDraft,
+    draftsByType: { [`${initialType}::${initialVariant}`]: initialDraft },
+    initialSnapshot: JSON.stringify(initialDraft)
+  };
+
+  byId('questionDialogTitle').textContent = isEdit ? `Edit Question (${existingQuestion.id})` : 'Add Question';
+  byId('saveQuestionBtn').textContent = isEdit ? 'Save changes' : 'Save question';
+
+  const banner = byId('questionTopicBanner');
+  if (topic) {
+    banner.replaceChildren(
+      el('strong', '', topic.topic),
+      el('span', '', [topic.majorCluster, topic.subcluster, topic.program, topic.grade, topic.nodeId ? 'Node ' + topic.nodeId : ''].filter(Boolean).join('  •  '))
+    );
+  } else if (sub) {
+    banner.replaceChildren(
+      el('strong', '', sub.name),
+      el('span', '', [sub.majorCluster, subValues(sub, 'program'), subValues(sub, 'grade'), `${sub.topics.length} topic${sub.topics.length === 1 ? '' : 's'}`].filter(Boolean).join('  •  '))
+    );
+  } else {
+    banner.replaceChildren(el('strong', '', 'Unlinked / General Question'), el('span', '', 'You can assign this question to any subcluster or topic later.'));
+  }
+
+  renderCoverField(sub && !topic ? sub : null);
+  activeEditor.initialCovered = JSON.stringify(activeEditor.covered);
+  renderTypeSelector();
+  renderEditorBody();
+  clearEditorError();
+  byId('questionDialog').showModal();
+}
+
+function isDraftEmpty(d) {
+  if (!d) return true;
+  if (textValue(d.questionText).trim()) return false;
+  if (d.type === 'MCQ') {
+    return !(d.options || []).some(o => textValue(o).trim()) && (d.correctIndex === -1 || d.correctIndex == null);
+  }
+  if (d.type === 'Fill in the Blanks') {
+    return !(d.acceptedAnswers || []).length
+      && !(d.options || []).some(o => textValue(o).trim())
+      && (d.correctIndex === -1 || d.correctIndex == null)
+      && !(typeof d._hasPendingInput === 'function' && d._hasPendingInput());
+  }
+  if (d.type === 'Audio Response') {
+    return !textValue(d.tutorCriteria).trim() && (textValue(d.maxDurationSec).trim() === '60' || !textValue(d.maxDurationSec).trim());
+  }
+  return false;
+}
+
+function isEditorDirty() {
+  if (!activeEditor) return false;
+  if (typeof activeEditor.draft._hasPendingInput === 'function' && activeEditor.draft._hasPendingInput()) {
+    return true;
+  }
+  if (JSON.stringify(activeEditor.covered) !== activeEditor.initialCovered) return true;
+  if (!activeEditor.editingId) {
+    // New question: only dirty if user actually entered data in any tab
+    return Object.values(activeEditor.draftsByType).some(d => !isDraftEmpty(d));
+  }
+  const copy = {};
+  for (const [k, v] of Object.entries(activeEditor.draft)) {
+    if (!k.startsWith('_')) copy[k] = v;
+  }
+  return JSON.stringify(copy) !== activeEditor.initialSnapshot;
+}
+
+async function closeQuestionModalSafely() {
+  if (confirmingDiscard) return;
+  if (isEditorDirty()) {
+    confirmingDiscard = true;
+    try {
+      const ok = await confirmAction('Discard unsaved question?', 'You have unsaved edits in this question. Discard them?', 'Discard changes');
+      if (!ok) return;
+    } finally {
+      confirmingDiscard = false;
+    }
+  }
+  closeQuestionDialogNow();
+}
+
+byId('questionDialog').addEventListener('cancel', e => {
+  e.preventDefault();
+  if (confirmingDiscard || byId('confirmDialog').open) return;
+  closeQuestionModalSafely();
+});
+
+byId('questionDialog').addEventListener('close', () => {
+  if (allowQuestionDialogClose || !activeEditor) {
+    activeEditor = null;
+    return;
+  }
+  if (!isEditorDirty()) {
+    activeEditor = null;
+    return;
+  }
+  // Browser forced closure despite cancel.preventDefault() (e.g. repeated Esc in Chromium):
+  // restore questionDialog in the top layer while keeping confirmDialog above it if open.
+  const restore = () => {
+    if (!activeEditor) return;
+    const qDlg = byId('questionDialog');
+    const cDlg = byId('confirmDialog');
+    const confirmWasOpen = cDlg.open;
+    if (!qDlg.open) qDlg.showModal();
+    if (confirmWasOpen) {
+      reorderingConfirmDialog = true;
+      cDlg.close();
+      reorderingConfirmDialog = false;
+      cDlg.showModal();
+    } else if (!confirmingDiscard) {
+      closeQuestionModalSafely();
+    }
+  };
+  queueMicrotask(restore);
+});
+
+function clearEditorError() {
+  const err = byId('questionFormError');
+  err.hidden = true;
+  err.replaceChildren();
+}
+
+function showEditorError(result) {
+  const err = byId('questionFormError');
+  err.replaceChildren(el('span', '', result.message));
+  if (result.fixLabel && result.fix) {
+    err.append(btn(result.fixLabel, 'button sm light', () => {
+      result.fix(activeEditor.draft);
+      clearEditorError();
+      renderTypeSelector();
+      renderEditorBody();
+    }));
+  }
+  err.hidden = false;
+}
+
+const TYPE_SELECTOR_CHOICES = [
+  { typeId: 'MCQ', variant: 'default', label: 'MCQ (Multiple Choice)', subtitle: '4 options · 1 correct answer' },
+  { typeId: 'Fill in the Blanks', variant: 'typed', label: 'Fill in the Blanks (No Arabic)', subtitle: '1 blank · typed non-Arabic answers' },
+  { typeId: 'Fill in the Blanks', variant: 'options', label: 'Fill in the Blanks (Arabic Typing)', subtitle: '1 blank · 4 options (Arabic/English)' },
+  { typeId: 'Audio Response', variant: 'default', label: 'Audio Response', subtitle: 'Audio answer · manual tutor verification' }
+];
+
+function renderTypeSelector() {
+  const wrap = byId('typeSelector');
+  wrap.replaceChildren();
+
+  TYPE_SELECTOR_CHOICES.forEach(choice => {
+    const typeDef = QUESTION_TYPES[choice.typeId];
+    const pill = el('button', 'type-pill');
+    pill.type = 'button';
+    const currentVariant = activeEditor.selectedType === 'Fill in the Blanks'
+      ? (activeEditor.selectedVariant || (activeEditor.draft?.fibSelectMode === 'options' ? 'options' : 'typed'))
+      : 'default';
+    const isPressed = activeEditor.selectedType === choice.typeId && currentVariant === choice.variant;
+    pill.setAttribute('aria-pressed', isPressed ? 'true' : 'false');
+    pill.append(el('strong', '', choice.label), el('small', '', choice.subtitle));
+    pill.addEventListener('click', () => {
+      if (isPressed) return;
+      if (typeof activeEditor.draft._flushPending === 'function') activeEditor.draft._flushPending();
+      const oldStem = activeEditor.draft.questionText || '';
+      const prevType = activeEditor.selectedType;
+      const prevVariant = prevType === 'Fill in the Blanks' ? (activeEditor.selectedVariant || 'typed') : 'default';
+      const prevKey = `${prevType}::${prevVariant}`;
+      activeEditor.draftsByType[prevKey] = activeEditor.draft;
+
+      const nextKey = `${choice.typeId}::${choice.variant}`;
+      activeEditor.selectedType = choice.typeId;
+      activeEditor.selectedVariant = choice.variant;
+      const cached = activeEditor.draftsByType[nextKey];
+      activeEditor.draft = cached || typeDef.createDraft();
+      activeEditor.draft.questionText = oldStem;
+      if (choice.typeId === 'Fill in the Blanks') {
+        activeEditor.draft.fibSelectMode = choice.variant;
+        if (choice.variant === 'options' && prevType === 'Fill in the Blanks' && prevVariant === 'typed') {
+          activeEditor.draft.acceptedAnswers = [...(activeEditor.draftsByType[prevKey]?.acceptedAnswers || [])];
+          seedOptionsFromAccepted(activeEditor.draft);
+        }
+      }
+      activeEditor.draftsByType[nextKey] = activeEditor.draft;
+      clearEditorError();
+      renderTypeSelector();
+      renderEditorBody();
+    });
+    wrap.append(pill);
+  });
+
+  PLANNED_TYPES.forEach(pType => {
+    const pill = el('button', 'type-pill');
+    pill.type = 'button';
+    pill.disabled = true;
+    pill.title = 'Extensible Question Type Registry supports adding this in Phase 2.';
+    pill.append(el('strong', '', pType.label), el('small', '', pType.subtitle));
+    wrap.append(pill);
+  });
+}
+
+function renderEditorBody() {
+  const handler = QUESTION_TYPES[activeEditor.selectedType];
+  handler.renderEditor(byId('questionEditorMount'), activeEditor.draft, clearEditorError);
+}
+
+byId('questionForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!activeEditor) return;
+  if (typeof activeEditor.draft._flushPending === 'function') {
+    activeEditor.draft._flushPending();
+  }
+  const handler = QUESTION_TYPES[activeEditor.selectedType];
+  const err = handler.validate(activeEditor.draft);
+  if (err) {
+    renderEditorBody();
+    showEditorError(err);
+    return;
+  }
+
+  const normalized = handler.normalizeForSave(activeEditor.draft);
+  pushUndo();
+
+  if (activeEditor.editingId) {
+    const idx = state.questions.findIndex(q => q.id === activeEditor.editingId);
+    if (idx !== -1) {
+      state.questions[idx] = {
+        id: activeEditor.editingId,
+        subKey: activeEditor.subKey,
+        topicUid: activeEditor.topicUid,
+        coveredTopics: activeEditor.covered,
+        lastKnownTopic: state.questions[idx].lastKnownTopic || null,
+        ...normalized
+      };
+      announce(`Updated ${activeEditor.editingId}.`, 'success');
+    } else {
+      state.questions.push({
+        id: activeEditor.editingId,
+        subKey: activeEditor.subKey,
+        topicUid: activeEditor.topicUid,
+        coveredTopics: activeEditor.covered,
+        lastKnownTopic: null,
+        ...normalized
+      });
+      announce(`Restored and saved ${activeEditor.editingId}.`, 'success');
+    }
+  } else {
+    const id = allocateQuestionId();
+    state.questions.push({
+      id,
+      subKey: activeEditor.subKey,
+        topicUid: activeEditor.topicUid,
+        coveredTopics: activeEditor.covered,
+      lastKnownTopic: null,
+      ...normalized
+    });
+    if (activeEditor.subKey) { openSubclusterNodes(activeEditor.subKey); if (activeEditor.topicUid) state.openNodes['T:' + activeEditor.topicUid] = true; saveOpenNodesPrefs(); }
+    announce(`Added ${id} (${handler.shortLabel}).`, 'success');
+  }
+
+  closeQuestionDialogNow();
+  scheduleSave();
+  renderAll();
+});
+
+function moveQuestionOrder(questionId, delta) {
+  const q = state.questions.find(item => item.id === questionId);
+  if (!q || !q.subKey) return;
+  const sub = groupSubclusters().get(q.subKey);
+  const subQs = peerQuestions(q);
+  const visibleQs = sub ? visibleQuestionsForSub(sub, subQs) : subQs;
+  const vPos = visibleQs.findIndex(item => item.id === questionId);
+  const vSwap = vPos + delta;
+  if (vPos < 0 || vSwap < 0 || vSwap >= visibleQs.length) return;
+
+  const swapId = visibleQs[vSwap].id;
+  const a = state.questions.findIndex(item => item.id === questionId);
+  const b = state.questions.findIndex(item => item.id === swapId);
+  if (a < 0 || b < 0) return;
+
+  pushUndo();
+  [state.questions[a], state.questions[b]] = [state.questions[b], state.questions[a]];
+  scheduleSave();
+  renderAll();
+}
+
+function duplicateQuestion(questionId) {
+  const q = state.questions.find(item => item.id === questionId);
+  if (!q) return;
+  const handler = getHandler(q.type);
+  pushUndo();
+  const clone = {
+    id: allocateQuestionId(),
+    subKey: q.subKey,
+    topicUid: q.topicUid || null,
+    coveredTopics: [...(q.coveredTopics || [])],
+    lastKnownTopic: q.lastKnownTopic ? { ...q.lastKnownTopic } : null,
+    ...handler.cloneData(q)
+  };
+  const idx = state.questions.indexOf(q);
+  state.questions.splice(idx + 1, 0, clone);
+  scheduleSave();
+  renderAll();
+  announce(`Duplicated ${q.id} as ${clone.id}.`, 'success');
+}
+
+async function deleteQuestion(questionId) {
+  const q = state.questions.find(item => item.id === questionId);
+  if (!q) return;
+  if (!await confirmAction(`Delete question ${q.id}?`, `"${q.questionText}"\n\nYou can still undo this immediately with Undo.`, 'Delete question')) return;
+  pushUndo();
+  state.questions = state.questions.filter(item => item.id !== questionId);
+  scheduleSave();
+  renderAll();
+  announce(`Deleted ${questionId}.`);
+}
+
+let assigningQuestionId = null;
+let assigningCurrentSubKey = null;
+
+function openSubclusterNodes(subKey) {
+  state.openNodes['M:' + subKey.split('::')[0]] = true;
+  state.openNodes['S:' + subKey] = true;
+}
+function openAssignModal(questionId) {
+  const q = state.questions.find(item => item.id === questionId);
+  if (!q) return;
+  if (!state.topics.length) {
+    announce('Upload a Cluster Map CSV first so there is somewhere to assign this question to.', 'error');
+    return;
+  }
+  assigningQuestionId = questionId;
+  assigningCurrentSubKey = q.topicUid ? 'T:' + q.topicUid : (q.subKey ? 'S:' + q.subKey : null);
+  byId('assignQuestionPreview').textContent = `${q.id} (${q.type}): ${q.questionText}`;
+  byId('assignSearch').value = '';
+  byId('assignError').hidden = true;
+  populateAssignList('');
+  byId('assignDialog').showModal();
+}
+
+function populateAssignList(filterText) {
+  const sel = byId('assignTopicSelect');
+  const option = (value, label) => {
+    const opt = el('option', '', `${label}${value === assigningCurrentSubKey ? ' [current]' : ''}`);
+    opt.value = value;
+    return opt;
+  };
+  const opts = [];
+  for (const s of groupSubclusters().values()) {
+    const details = [s.majorCluster, subValues(s, 'program'), subValues(s, 'grade')].filter(Boolean).join(' · ');
+    if (s.topics.some(t => matchesNormalizedQuery(topicSearchParts(t), filterText))) {
+      opts.push(option('S:' + s.key, `${s.name}  (${details})`));
+    }
+    s.topics
+      .filter(t => matchesNormalizedQuery(topicSearchParts(t), filterText))
+      .forEach(t => opts.push(option('T:' + t.uid, `\u00a0\u00a0\u00a0\u00a0↳ ${t.topic}`)));
+  }
+  sel.replaceChildren(...opts);
+  if (opts.length) {
+    if (assigningCurrentSubKey && opts.some(o => o.value === assigningCurrentSubKey)) {
+      sel.value = assigningCurrentSubKey;
+    } else {
+      sel.selectedIndex = 0;
+    }
+  }
+}
+
+byId('assignSearch').addEventListener('input', e => populateAssignList(e.target.value));
+byId('assignSearch').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    byId('assignTopicSelect').focus();
+  }
+});
+byId('assignForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const value = byId('assignTopicSelect').value;
+  if (!value) {
+    byId('assignError').textContent = 'Please select a destination subcluster or topic.';
+    byId('assignError').hidden = false;
+    return;
+  }
+  const q = state.questions.find(item => item.id === assigningQuestionId);
+  const topic = value.startsWith('T:') ? state.topics.find(t => t.uid === value.slice(2)) : null;
+  const sub = groupSubclusters().get(topic ? subKeyOf(topic) : value.slice(2));
+  if (q && sub) {
+    if (value === assigningCurrentSubKey) {
+      byId('assignDialog').close();
+      return;
+    }
+    pushUndo();
+    q.subKey = sub.key;
+    q.topicUid = topic ? topic.uid : null;
+    q.coveredTopics = [];
+    q.lastKnownTopic = null;
+    openSubclusterNodes(sub.key);
+    if (topic) state.openNodes['T:' + topic.uid] = true;
+    saveOpenNodesPrefs();
+    scheduleSave();
+    renderAll();
+    announce(`Assigned ${q.id} to "${topic ? topic.topic : sub.name}".`, 'success');
+  }
+  byId('assignDialog').close();
+});
+
+function openStudentPreview(q) {
+  const handler = getHandler(q.type);
+  byId('previewDialogTitle').textContent = `Student Preview · ${q.id} (${handler.id === '__unsupported__' ? q.type : handler.shortLabel})`;
+  handler.renderStudentPreview(byId('previewBody'), q);
+  byId('previewDialog').showModal();
+}
+
+// =============================================================================
+// 8. READINESS CHECK & CSV EXPORT
+// =============================================================================
+function buildExportRows() {
+  const rows = [];
+  const topics = assignHierarchyNumbers([...state.topics]);
+
+  // Per subcluster: each topic (with its questions), then the subcluster's own questions
+  for (const sub of groupSubclusters(topics).values()) {
+    const addRows = (topic, qList) => qList.forEach((q, qIdx) => {
+      const f = getHandler(q.type).toCsvFields(q);
+      rows.push([
+        topic ? (topic._topicNumber || '') : sub.number,
+        topic ? topic.majorCluster : sub.majorCluster,
+        topic ? topic.subcluster : sub.subcluster,
+        topic ? topic.topic : '',
+        topic ? topic.program : sharedValue(sub, 'program'),
+        topic ? topic.grade : sharedValue(sub, 'grade'),
+        topic ? topic.nodeId : '',
+        topic ? topic.lessonId : '',
+        q.id, String(qIdx + 1), q.type, f.questionText,
+        f.optionA, f.optionB, f.optionC, f.optionD,
+        f.correctOption, f.acceptedAnswers, f.extraData,
+        topic ? '' : encodeAcceptedAnswers(q.coveredTopics)
+      ]);
+    });
+
+    for (const topic of sub.topics) {
+      const qList = questionsForTopic(topic.uid);
+      if (qList.length) {
+        addRows(topic, qList);
+      } else {
+        rows.push([
+          topic._topicNumber || '', topic.majorCluster, topic.subcluster,
+          topic.topic, topic.program, topic.grade, topic.nodeId, topic.lessonId,
+          '', '', '', '', '', '', '', '', '', '', '', ''
+        ]);
+      }
+    }
+    addRows(null, questionsForSub(sub.key).filter(q => !q.topicUid));
+  }
+
+  for (const q of unlinkedQuestions()) {
+    const handler = getHandler(q.type);
+    const f = handler.toCsvFields(q);
+    // Never write a fake "Unlinked" topic; store optional lastKnownTopic cleanly in Extra Type Data
+    const extraPayload = q.lastKnownTopic
+      ? JSON.stringify({ _unlinked: true, lastKnownTopic: q.lastKnownTopic, extraData: f.extraData || '' })
+      : f.extraData;
+    rows.push([
+      '', '', '', '', '', '', '', '',
+      q.id, '', q.type, f.questionText,
+      f.optionA, f.optionB, f.optionC, f.optionD,
+      f.correctOption, f.acceptedAnswers, extraPayload,
+      encodeAcceptedAnswers(q.coveredTopics)
+    ]);
+  }
+  return rows;
+}
+
+function downloadQuestionMapCsv() {
+  const rows = buildExportRows();
+  if (!rows.length) {
+    announce('Add a Cluster Map CSV or questions first before downloading.', 'error');
+    return;
+  }
+  const baseName = (state.sourceName || 'Curriculum_Question_Map')
+    .replace(/\.[^.]+$/, '')
+    .replace(/(?:_Questions_Mapped|_Questions)+$/i, '')
+    .replace(/[<>:"/\\|?*\x00-\x1f]/g, '_') || 'Curriculum_Question_Map';
+  const filename = baseName + '_Questions_Mapped.csv';
+  downloadCsv(csvWithHeaders(EXPORT_COLUMNS, rows), filename);
+  announce(`Downloaded ${filename} (${state.questions.length} mapped question(s)).`, 'success');
+}
+
+function openReadinessDialog(showAllMissing = false) {
+  const subs = [...groupSubclusters().values()];
+  const subsMissing = subs.filter(s => questionsForSub(s.key).length === 0);
+  const subsMapped = subs.length - subsMissing.length;
+  const unlinked = unlinkedQuestions();
+  const incompleteQuestions = state.questions
+    .map(q => ({ q, issue: validateQuestion(q) }))
+    .filter(item => Boolean(item.issue));
+
+  const stats = byId('readinessStats');
+  stats.replaceChildren(
+    makeStat('Subclusters Mapped', `${subsMapped} / ${subs.length}`),
+    makeStat('Subclusters Without Questions', String(subsMissing.length)),
+    makeStat('Incomplete Questions', String(incompleteQuestions.length)),
+    makeStat('Unlinked Questions', String(unlinked.length))
+  );
+
+  const msg = byId('readinessMessage');
+  const list = byId('readinessList');
+  list.replaceChildren();
+
+  if (!subsMissing.length && !unlinked.length && !incompleteQuestions.length && state.questions.length > 0) {
+    msg.textContent = 'Every subcluster has at least one complete question and zero unlinked items. Ready to download!';
+  } else {
+    const notes = [];
+    if (incompleteQuestions.length) notes.push(`${incompleteQuestions.length} incomplete/unsupported question(s) need attention`);
+    if (subsMissing.length) notes.push(`${subsMissing.length} subcluster(s) still have 0 questions`);
+    if (unlinked.length) notes.push(`${unlinked.length} unlinked question(s) need assigning`);
+    msg.textContent = `Heads up: ${notes.join('; ')}. You can fix them below or download your progress CSV anyway.`;
+
+    incompleteQuestions.forEach(({ q, issue }) => {
+      const row = el('div', 'readiness-item');
+      row.style.borderColor = 'var(--danger-line)';
+      row.style.background = 'var(--danger-bg)';
+      row.append(
+        el('span', '', `${q.id} (${q.type}): ${issue.message}`),
+        btn(QUESTION_TYPES[q.type] ? 'Fix / Edit' : 'View details', 'button sm', () => {
+          byId('readinessDialog').close();
+          openQuestionModal(q.subKey, q);
+        })
+      );
+      list.append(row);
+    });
+
+    const limit = showAllMissing ? subsMissing.length : 50;
+    subsMissing.slice(0, limit).forEach(s => {
+      const row = el('div', 'readiness-item');
+      row.append(
+        el('span', '', [s.majorCluster, s.name].filter(Boolean).join(' → ')),
+        btn('Add Questions', 'button sm light', () => {
+          byId('readinessDialog').close();
+          openQuestionModal(s.key, null);
+        })
+      );
+      list.append(row);
+    });
+
+    if (!showAllMissing && subsMissing.length > 50) {
+      const moreRow = el('div', 'readiness-item');
+      moreRow.style.background = '#f4f5fa';
+      moreRow.append(
+        el('span', '', `Showing first 50 of ${subsMissing.length} empty subclusters.`),
+        btn(`Show all ${subsMissing.length}`, 'button sm light', () => openReadinessDialog(true))
+      );
+      list.append(moreRow);
+    }
+  }
+
+  const dlg = byId('readinessDialog');
+  if (!dlg.open) dlg.showModal();
+}
+
+function makeStat(label, value) {
+  const box = el('div', 'readiness-stat');
+  box.append(el('span', '', label), el('strong', '', value));
+  return box;
+}
+
+// =============================================================================
+// 9. CONFIRMATION DIALOG & SAMPLE DATA
+// =============================================================================
+function confirmAction(title, message, okLabel = 'Confirm') {
+  return new Promise(resolve => {
+    byId('confirmTitle').textContent = title;
+    byId('confirmMessage').textContent = message;
+    byId('confirmOkBtn').textContent = okLabel;
+    const dlg = byId('confirmDialog');
+    const cleanup = ans => {
+      byId('confirmOkBtn').removeEventListener('click', onOk);
+      byId('confirmCancelBtn').removeEventListener('click', onCancel);
+      dlg.removeEventListener('cancel', onCancel);
+      dlg.removeEventListener('close', onCloseUnexpected);
+      if (dlg.open) dlg.close();
+      resolve(ans);
+    };
+    const onOk = () => cleanup(true);
+    const onCancel = () => cleanup(false);
+    const onCloseUnexpected = () => { if (!reorderingConfirmDialog && !dlg.open) cleanup(false); };
+    byId('confirmOkBtn').addEventListener('click', onOk);
+    byId('confirmCancelBtn').addEventListener('click', onCancel);
+    dlg.addEventListener('cancel', onCancel);
+    dlg.addEventListener('close', onCloseUnexpected);
+    dlg.showModal();
+  });
+}
+
+async function loadSampleWorkspace() {
+  if ((state.topics.length || state.questions.length) &&
+      !await confirmAction('Replace current workspace with sample?', 'Your current workspace will be replaced (you can undo with Undo).', 'Load sample')) {
+    return;
+  }
+  pushUndo();
+  const sampleTopics = assignHierarchyNumbers([
+    {
+      uid: uid('top'), topic: 'Arabic Numbers', majorCluster: 'Arabic language',
+      clusterPriority: '1', subcluster: 'Everyday Arabic', subclusterPriority: '1',
+      lessonSequence: '1', program: 'IFS', grade: 'Grade 1', ageGroup: '6–7',
+      nodeId: '7187', lessonId: '', course: 'Language', subjectGroup: 'Communicative Arabic', recordType: 'Leaf Unit'
+    },
+    {
+      uid: uid('top'), topic: 'Family Phrase', majorCluster: 'Arabic language',
+      clusterPriority: '1', subcluster: 'Everyday Arabic', subclusterPriority: '1',
+      lessonSequence: '2', program: 'IFS', grade: 'Grade 1', ageGroup: '6–7',
+      nodeId: '8906', lessonId: '', course: 'Language', subjectGroup: 'Communicative Arabic', recordType: 'Leaf Unit'
+    },
+    {
+      uid: uid('top'), topic: 'Dua Phrases', majorCluster: 'Arabic language',
+      clusterPriority: '1', subcluster: 'Everyday Arabic', subclusterPriority: '1',
+      lessonSequence: '3', program: 'IFS', grade: 'Grade 1', ageGroup: '6–7',
+      nodeId: '7235', lessonId: '', course: 'Language', subjectGroup: 'Communicative Arabic', recordType: 'Leaf Unit'
+    },
+    {
+      uid: uid('top'), topic: 'Allah as the Creator & Nature', majorCluster: 'Beliefs & Nature',
+      clusterPriority: '2', subcluster: 'Creation Around Us', subclusterPriority: '1',
+      lessonSequence: '1', program: 'IPS', grade: 'Grade 1', ageGroup: '6–7',
+      nodeId: '6138', lessonId: '3594', course: 'Aqeedah', subjectGroup: 'Foundations', recordType: 'theory'
+    }
+  ]);
+
+  state.topics = sampleTopics;
+  state.sourceName = 'Sample_Cluster_Map.csv';
+  state.questions = [];
+  state.nextQSeq = 1;
+  state.questions = [
+    {
+      id: allocateQuestionId(),
+      subKey: subKeyOf(sampleTopics[0]),
+      lastKnownTopic: null,
+      type: 'MCQ',
+      questionText: 'Which Arabic word means the number 3?',
+      options: ['واحد (Wahid)', 'اثنان (Ithnan)', 'ثلاثة (Thalatha)', 'أربعة (Arba\'a)'],
+      correctIndex: 2
+    },
+    {
+      id: allocateQuestionId(),
+      subKey: subKeyOf(sampleTopics[3]),
+      lastKnownTopic: null,
+      type: 'Fill in the Blanks',
+      questionText: `Allah created every living plant, including a tall ${BLANK_TOKEN} with green leaves.`,
+      acceptedAnswers: ['tree', 'trees'],
+      caseSensitive: false
+    },
+    {
+      id: allocateQuestionId(),
+      subKey: subKeyOf(sampleTopics[2]),
+      lastKnownTopic: null,
+      type: 'Audio Response',
+      questionText: 'Recite the dua before eating and record your voice clearly.',
+      tutorCriteria: 'Verify correct Arabic pronunciation, Bismillah before eating, and fluent delivery.',
+      maxDurationSec: '45'
+    }
+  ];
+  state.openNodes = {
+    'M:arabic language': true,
+    'S:arabic language::everyday arabic': true,
+    ['T:' + sampleTopics[0].uid]: true,
+    ['T:' + sampleTopics[2].uid]: true,
+    'M:beliefs & nature': true,
+    'S:beliefs & nature::creation around us': true,
+    ['T:' + sampleTopics[3].uid]: true
+  };
+  saveOpenNodesPrefs();
+  scheduleSave();
+  renderAll();
+  announce('Loaded sample cluster map with MCQ, Fill-in-the-Blanks (tree | trees), and Audio Response examples.', 'success');
+}
+
+// =============================================================================
+// 10. EVENT WIRING & INITIALIZATION
+// =============================================================================
+document.querySelectorAll('[data-close]').forEach(b => {
+  b.addEventListener('click', () => {
+    if (b.dataset.close === 'questionDialog') closeQuestionModalSafely();
+    else byId(b.dataset.close).close();
+  });
+});
+
+for (const btnId of ['uploadClusterBtn', 'emptyUploadClusterBtn']) {
+  byId(btnId).addEventListener('click', () => byId('clusterFileInput').click());
+}
+for (const btnId of ['uploadQuestionsBtn', 'emptyUploadSavedBtn']) {
+  byId(btnId).addEventListener('click', () => byId('questionsFileInput').click());
+}
+for (const btnId of ['loadSampleBtn', 'emptySampleBtn']) {
+  byId(btnId).addEventListener('click', loadSampleWorkspace);
+}
+
+byId('clusterFileInput').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try { await handleClusterCsvUpload(file); }
+  catch (err) { announce(err.message, 'error'); }
+});
+
+byId('questionsFileInput').addEventListener('change', async e => {
+  const files = Array.from(e.target.files || []);
+  e.target.value = '';
+  if (!files.length) return;
+  try { await handleQuestionsCsvUpload(files); }
+  catch (err) { announce(err.message, 'error'); }
+});
+
+byId('undoBtn').addEventListener('click', applyUndo);
+byId('clearAllBtn').addEventListener('click', async () => {
+  if (!await confirmAction('Clear entire workspace?', 'This removes all loaded topics and questions from this browser (you can still undo right after).', 'Clear workspace')) return;
+  pushUndo();
+  state.topics = [];
+  state.questions = [];
+  state.sourceName = '';
+  state.nextQSeq = 1;
+  state.openNodes = {};
+  saveOpenNodesPrefs();
+  scheduleSave();
+  renderAll();
+  announce('Workspace cleared.');
+});
+
+function activateViewTab(viewName, focusTab = false) {
+  state.view = viewName;
+  const isTree = viewName === 'tree';
+  byId('treeTab').setAttribute('aria-selected', isTree ? 'true' : 'false');
+  byId('treeTab').tabIndex = isTree ? 0 : -1;
+  byId('tableTab').setAttribute('aria-selected', isTree ? 'false' : 'true');
+  byId('tableTab').tabIndex = isTree ? -1 : 0;
+  if (focusTab) byId(isTree ? 'treeTab' : 'tableTab').focus();
+  renderAll();
+}
+
+byId('treeTab').addEventListener('click', () => activateViewTab('tree'));
+byId('tableTab').addEventListener('click', () => activateViewTab('table'));
+
+for (const tabEl of [byId('treeTab'), byId('tableTab')]) {
+  tabEl.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      activateViewTab(state.view === 'tree' ? 'table' : 'tree', true);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      activateViewTab('tree', true);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      activateViewTab('table', true);
+    }
+  });
+}
+
+byId('expandAllBtn').addEventListener('click', () => {
+  byId('treeContainer').querySelectorAll('details').forEach(d => { d.open = true; });
+  for (const t of state.topics) {
+    const mKey = 'M:' + (titleKey(t.majorCluster) || '__none__');
+    const sKey = 'S:' + (titleKey(t.majorCluster) || '__none__') + '::' + (titleKey(t.subcluster) || '__none__');
+    state.openNodes[mKey] = true;
+    state.openNodes[sKey] = true;
+    state.openNodes['T:' + t.uid] = true;
+  }
+  saveOpenNodesPrefs();
+});
+byId('collapseAllBtn').addEventListener('click', () => {
+  byId('treeContainer').querySelectorAll('details').forEach(d => { d.open = false; });
+  state.openNodes = {};
+  saveOpenNodesPrefs();
+});
+
+let searchTimer = 0;
+byId('searchInput').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    state.filters.search = e.target.value.trim();
+    state.page = 0;
+    renderAll();
+  }, 140);
+});
+
+for (const [id, key] of [
+  ['programFilter', 'program'],
+  ['gradeFilter', 'grade'],
+  ['clusterFilter', 'cluster'],
+  ['typeFilter', 'type'],
+  ['coverageFilter', 'coverage']
+]) {
+  byId(id).addEventListener('change', e => {
+    state.filters[key] = e.target.value;
+    state.page = 0;
+    renderAll();
+  });
+}
+
+function clearAllFilters() {
+  state.filters = { search: '', program: '', grade: '', cluster: '', type: '', coverage: '' };
+  byId('searchInput').value = '';
+  byId('programFilter').value = '';
+  byId('gradeFilter').value = '';
+  byId('clusterFilter').value = '';
+  byId('typeFilter').value = '';
+  byId('coverageFilter').value = '';
+  state.page = 0;
+  renderAll();
+}
+
+byId('clearFiltersBtn').addEventListener('click', clearAllFilters);
+
+byId('prevPageBtn').addEventListener('click', () => { state.page = Math.max(0, state.page - 1); renderQuestionsTable(); rememberView(); });
+byId('nextPageBtn').addEventListener('click', () => { state.page += 1; renderQuestionsTable(); rememberView(); });
+
+byId('addUnlinkedBtn').addEventListener('click', () => openQuestionModal(null, null));
+byId('exportBtn').addEventListener('click', downloadQuestionMapCsv);
+byId('readinessBtn').addEventListener('click', () => openReadinessDialog(false));
+byId('readinessDownloadBtn').addEventListener('click', () => {
+  byId('readinessDialog').close();
+  downloadQuestionMapCsv();
+});
+
+byId('downloadTemplateBtn').addEventListener('click', () => {
+  downloadCsv(csvWithHeaders(EXPORT_COLUMNS, []), 'Question_Mapper_Template.csv');
+});
+
+byId('statUnlinkedCard').addEventListener('click', () => {
+  if (Object.values(state.filters).some(Boolean)) clearAllFilters();
+  byId('unlinkedSection').scrollIntoView({ behavior: 'smooth' });
+});
+
+document.addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]')) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+    if (undoStack.length) {
+      e.preventDefault();
+      applyUndo();
+    }
+  }
+});
+
+window.addEventListener('pagehide', rememberView);
+window.addEventListener('beforeunload', e => {
+  if (writesPending > 0) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+(async function init() {
+  let savedView = null;
+  try {
+    try { db = await openDB(); } catch { db = null; }
+    const saved = await readSavedWorkspace();
+    if (saved) {
+      await syncIdbIfBehind(saved);
+      storageRevision = saved.revision || 0;
+      state.topics = assignHierarchyNumbers(Array.isArray(saved.topics) ? saved.topics : []);
+      state.questions = syncQuestionLinks(Array.isArray(saved.questions) ? saved.questions : [], state.topics);
+      state.sourceName = textValue(saved.sourceName);
+      state.nextQSeq = nextSeqFromQuestions(state.questions, saved.nextQSeq || 1);
+      if (Array.isArray(saved.undoStack)) {
+        undoStack.push(...saved.undoStack);
+        byId('undoBtn').disabled = !undoStack.length;
+      }
+    }
+    const savedOpen = readOpenNodesPrefs();
+    if (savedOpen && typeof savedOpen === 'object') {
+      state.openNodes = savedOpen;
+    } else if (state.topics.length) {
+      const firstKey = 'M:' + (titleKey(state.topics[0].majorCluster) || '__none__');
+      state.openNodes[firstKey] = true;
+    }
+    savedView = readViewPrefs();
+    restoreViewPrefs(savedView);
+    renderAll();
+  } finally {
+    finishWorkspaceStart(savedView);
+  }
+})();
+</script>
+</body>
+</html>
